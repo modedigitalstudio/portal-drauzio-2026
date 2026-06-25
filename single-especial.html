@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incontinência urinária em homens: por que muitos ignoram os sintomas? — Especial Portal Drauzio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  /* brand (manual MAR/23) */
+  --yellow:#F9BF00; --brand-gray:#5B5858; --black:#000;
+  /* neutrals — white canvas (Wired/Mashable) */
+  --ink-900:#111111; --ink-600:#555555; --ink-400:#8A8A8A;
+  --line:#E4E4E4; --bg:#FFFFFF; --bg-soft:#F5F5F5;
+  --surface-dark:#121212; --surface-dark-2:#1E1E1E;
+  --shadow:0 8px 24px rgb(0 0 0 / 10%);
+  /* type: headings Cabin / texts Inter (live theme vars) */
+  --heading:'Cabin','Inter',sans-serif;
+  --text:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --maxw:1440px; --gut:24px; --marg:64px;
+  --radius:12px; /* cantos suaves em imagens e cards de mídia */
+  --especial:#1d388b; /* azul da marca TENA (patrocinador) — trocável por patrocinador */
+}
+
+/* ================= TEMPLATES ESPECIAL / PATROCINADO ================= */
+.esp-kicker{display:inline-block;font-family:var(--text);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.post-share{display:flex;gap:18px;margin:0 0 26px}
+.post-share a{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-600)}
+.post-share a svg{width:20px;height:20px}
+.post-share a:hover{color:var(--especial)}
+.post-share--end{justify-content:center;gap:24px;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.post-share--end a{border-bottom:2px solid var(--yellow);padding-bottom:2px}
+.sponsor{display:flex;flex-direction:column;gap:9px}
+.sponsor .lbl{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.sponsor .chip{background:#fff;border-radius:10px;padding:14px 24px;display:inline-flex;align-items:center;width:max-content;max-width:100%}
+.sponsor .chip img{height:44px;width:auto;display:block}
+/* Template A — hero "split" magenta (full-bleed) */
+.esp-hero{background:var(--especial);color:#fff}
+.esp-hero--split .esp-in{max-width:var(--maxw);margin:0 auto;padding:52px var(--marg);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.esp-hero--split .esp-kicker{color:rgba(255,255,255,.82);margin-bottom:16px}
+.esp-hero--split h1{font-family:var(--heading);font-size:clamp(30px,3.5vw,46px);line-height:1.12;font-weight:700;margin-bottom:18px}
+.esp-hero--split .dek{font-size:18px;line-height:1.55;color:rgba(255,255,255,.9);max-width:52ch;margin-bottom:18px}
+.esp-hero--split .esp-meta{font-size:13px;color:rgba(255,255,255,.78);margin-bottom:24px}
+.esp-hero--split .esp-meta b{color:#fff;font-weight:600}
+.esp-hero--split .esp-art{aspect-ratio:1/1;width:100%;--ph-a:#c98ea6;--ph-b:#7a3a55}
+.esp-hero--split .sponsor .lbl{color:rgba(255,255,255,.8)}
+/* sidebar — caixa do patrocinador */
+.sponsor-box{border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.sponsor-box .lead-in{font-size:13.5px;color:var(--ink-600);line-height:1.55;margin:0}
+.sponsor-box .lead-in b{color:var(--ink-900)}
+.sponsor-box .chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 18px;display:inline-flex}
+.sponsor-box .chip img{height:30px;width:auto}
+.sponsor-box .sponsor-card{display:block;width:100%;aspect-ratio:1/1;border-radius:var(--radius)}
+/* Template B — capa full-bleed + cabeçalho centralizado */
+.esp-cover{width:100%;aspect-ratio:21/9;max-height:560px;background-size:cover;background-position:center;--ph-a:#c98ea6;--ph-b:#7a3a55}
+.esp-head--center{max-width:768px;margin:0 auto;text-align:center;padding:40px var(--marg) 4px;border-bottom:0;position:static}
+.esp-head--center .esp-kicker{color:var(--especial);margin-bottom:14px}
+.esp-head--center h1{font-family:var(--heading);font-size:clamp(30px,3.6vw,44px);line-height:1.16;font-weight:700;margin-bottom:16px}
+.esp-head--center .dek{font-size:19px;line-height:1.55;color:var(--ink-600);margin-bottom:18px}
+.esp-head--center .esp-pub{font-size:13px;color:var(--ink-400);margin-bottom:18px}
+.esp-head--center .sponsor{align-items:center}
+/* desktop: a caixa do título sobe e sobrepõe um pouco a capa */
+@media (min-width:901px){
+  .esp-head--center{position:relative;z-index:2;margin-top:-60px;background:var(--bg);border-radius:18px 18px 0 0;padding-top:44px;box-shadow:0 -2px 12px rgba(0,0,0,.04)}
+}
+.article-layout.esp-single{display:block}
+.esp-prose-wrap{max-width:748px;margin:0 auto}
+/* disclaimer de conteúdo patrocinado */
+.esp-disclaimer{border-left:4px solid var(--especial);background:var(--bg-soft);border-radius:0 var(--radius) var(--radius) 0;padding:18px 22px;margin:40px 0 8px;font-size:13.5px;line-height:1.6;color:var(--ink-600)}
+.esp-disclaimer b{color:var(--ink-900)}
+/* "Mais matérias sobre X" — faixa magenta full-bleed */
+.esp-more{background:var(--especial);color:#fff;padding:48px 0;margin-top:48px}
+.esp-more-in{max-width:var(--maxw);margin:0 auto;padding:0 var(--marg)}
+.esp-more .emh{font-size:14px;color:rgba(255,255,255,.82);margin-bottom:26px}
+.esp-more .emh b{font-weight:700;color:#fff;border-bottom:3px solid #fff;padding-bottom:3px;margin-left:7px}
+.esp-more ul{list-style:none;display:flex;flex-direction:column;gap:20px;max-width:1040px}
+.esp-more li{display:flex;gap:18px;align-items:center}
+.esp-more li .ph{width:56px;height:56px;flex:none;--ph-a:#c98ea6;--ph-b:#7a3a55}
+.esp-more li a{font-family:var(--heading);font-size:19px;font-weight:700;line-height:1.3;color:#fff;max-width:62ch}
+.esp-more li a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+@media (max-width:900px){
+  .esp-hero--split .esp-in{grid-template-columns:1fr;gap:26px;padding:34px var(--marg)}
+  .esp-hero--split .esp-art{order:-1;aspect-ratio:16/9}
+  .esp-cover{aspect-ratio:3/2}
+}
+@media (max-width:680px){
+  .esp-more li a{font-size:16px}
+  .esp-more li .ph{width:52px;height:52px}
+}
+[data-theme="dark"]{
+  --ink-900:#F2F0EE; --ink-600:#B5B0AE; --ink-400:#8A8A8A;
+  --line:#312E2D; --bg:#151313; --bg-soft:#1C1A1A;
+  --surface-dark:#0D0B0B; --surface-dark-2:#191616;
+  --shadow:0 8px 24px rgb(0 0 0 / 45%);
+}
+[data-theme="dark"] .ph{filter:brightness(.85)}
+
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--text);background:var(--bg);color:var(--ink-900);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--heading);letter-spacing:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--marg)}
+section{padding:44px 0}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.title-link:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+
+.kicker{font-family:var(--text);font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-600);display:inline-block}
+a.kicker:hover{color:var(--ink-900);text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+.meta{font-size:13px;color:var(--ink-400);line-height:1.45}
+.meta .rev{color:var(--ink-600)} .meta .rev::before{content:"✓ ";color:var(--yellow);font-weight:700}
+.dek{font-size:16.5px;line-height:1.6;color:var(--ink-600)}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:3px solid var(--ink-900);padding-top:14px;margin-bottom:22px}
+.sec-head h2{font-size:26px;font-weight:700}
+.sec-head .all{font-size:13px;font-weight:600;color:var(--ink-600);white-space:nowrap}
+.sec-head .all:hover{color:var(--ink-900)}
+
+/* photo placeholders (diagonal-dash motif from the manual cover) */
+.ph{position:relative;overflow:hidden;display:block;background:linear-gradient(135deg,var(--ph-a,#CFCBC8),var(--ph-b,#9C9694))}
+.ph::after{content:"";position:absolute;inset:0;opacity:.15;background-image:repeating-linear-gradient(45deg,#fff 0 3px,transparent 3px 18px)}
+.ph.bar{border-bottom:4px solid var(--yellow)}
+.ph.img{background-size:cover;background-position:center}
+.ph.img::after{opacity:0}
+/* cantos suaves nas imagens e superfícies de mídia */
+.ph,.ferr .tile,.xc,.guias .slide,.sp .stage,.adslot .unit,.side .unit{border-radius:var(--radius)}
+
+/* ================= HEADER ================= */
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+/* navbar fora do container: largura total para acomodar mais itens */
+.topbar{display:flex;align-items:center;gap:24px;height:62px;padding:0 clamp(16px,2vw,28px)}
+.burger{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;padding:8px 4px}
+.burger span{width:22px;height:2px;background:var(--ink-900);display:block}
+/* logotipo oficial: letras herdam currentColor, filete do D fixo em amarelo */
+.logo{display:inline-flex;align-items:center;color:var(--brand-gray)}
+.logo svg{height:19px;width:auto;display:block}
+[data-theme="dark"] .logo{color:var(--ink-900)}
+nav.main{display:flex;gap:18px;flex:1;min-width:0;overflow:hidden;justify-content:flex-start;padding-left:8px;-webkit-mask-image:linear-gradient(90deg,#000 93%,transparent);mask-image:linear-gradient(90deg,#000 93%,transparent)}
+nav.main a{font-family:var(--heading);font-size:14.5px;font-weight:600;color:var(--ink-600);white-space:nowrap}
+nav.main a:hover{color:var(--ink-900)}
+.tools{display:flex;align-items:center;gap:12px;margin-left:auto}
+.icon-btn{background:none;border:none;cursor:pointer;font-size:17px;color:var(--ink-600);padding:6px;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{color:var(--ink-900)}
+.cta{background:var(--yellow);color:#000;font-family:var(--heading);font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.cta:hover{filter:brightness(1.05)}
+
+/* ================= BUSCA GLOBAL (painel abaixo do menu) ================= */
+.spanel{position:absolute;top:100%;left:0;right:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:28px 0 24px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .22s,transform .28s cubic-bezier(.3,0,.2,1),visibility .28s}
+body.search-open .spanel{opacity:1;visibility:visible;transform:none}
+.srow{display:flex;align-items:center;gap:16px;border-bottom:2px solid var(--ink-900);padding-bottom:12px;transition:border-color .2s}
+.srow:focus-within{border-color:var(--yellow)}
+.srow svg{color:var(--ink-400);flex:none}
+.srow input{flex:1;min-width:0;border:0;outline:none;background:none;font-family:var(--heading);font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--ink-900)}
+.srow input::placeholder{color:var(--ink-400);font-weight:500}
+.srow input::-webkit-search-cancel-button{display:none}
+.sclose{background:none;border:0;font-size:18px;cursor:pointer;color:var(--ink-600);padding:6px 8px}
+.sclose:hover{color:var(--ink-900)}
+.hlist{list-style:none;display:none;max-height:284px;overflow:auto}
+.hlist.open{display:block}
+.hlist li{padding:12px 2px;font-size:16px;border-bottom:1px solid var(--line);cursor:pointer}
+.hlist li:hover,.hlist li.sel{background:var(--bg-soft)}
+.hlist li b{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:2px}
+.hlist .none{color:var(--ink-400);cursor:default}
+.schips{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--ink-400)}
+.schips a{font-family:var(--heading);font-weight:600;font-size:13px;border:1px solid var(--line);padding:6px 14px;border-radius:999px;color:var(--ink-600)}
+.schips a:hover{border-color:var(--ink-900);color:var(--ink-900)}
+
+/* ================= DRAWER ================= */
+.overlay{position:fixed;inset:0;background:rgb(0 0 0/.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:90}
+/* drawer Mashable-like: tipografia grande, "+" junto ao rótulo, sem fios */
+.drawer{position:fixed;top:0;left:0;bottom:0;width:380px;max-width:88vw;background:var(--bg);z-index:95;transform:translateX(-100%);transition:transform .3s cubic-bezier(.3,0,.2,1);overflow-y:auto;padding:22px 34px 56px;border-right:1px solid var(--line)}
+body.drawer-open .overlay{opacity:1;pointer-events:auto}
+body.drawer-open .drawer{transform:none}
+.drawer-top{display:flex;align-items:center;gap:22px;margin-bottom:30px}
+.drawer-close{background:none;border:none;font-size:24px;cursor:pointer;color:var(--ink-900);padding:6px 10px;line-height:1}
+.drawer .feature{font-family:var(--heading);font-weight:700;font-size:19px;letter-spacing:.03em;display:block;padding:11px 0}
+.drawer .feature:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:5px}
+.drawer .feature.hl{color:var(--ink-900);outline:2px solid var(--yellow);outline-offset:5px;display:inline-block;margin:8px 0 12px}
+.drawer details{border:0}
+.drawer summary{font-family:var(--heading);font-weight:700;font-size:19px;letter-spacing:.03em;text-transform:uppercase;padding:11px 0;cursor:pointer;list-style:none;display:flex;justify-content:flex-start;align-items:center;gap:10px}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer summary:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:5px}
+.drawer summary::after{content:"+";font-size:24px;font-weight:400;color:var(--ink-400);line-height:1;transition:transform .2s}
+.drawer details[open] summary::after{content:"−";color:var(--ink-900)}
+.drawer .sub{padding:2px 0 16px}
+.drawer .sub a{display:block;font-size:15px;color:var(--ink-600);padding:7px 0}
+.drawer .sub a:hover{color:var(--ink-900)}
+.drawer .sub a.allof{font-weight:700;color:var(--ink-900)}
+
+/* ================= HERO ================= */
+.hero{padding:36px 0 0}
+.hero-grid{display:grid;grid-template-columns:6fr 3fr 3fr;gap:var(--gut)}
+.lead .ph{aspect-ratio:16/9;margin-bottom:14px}
+.lead h1{font-size:clamp(28px,3vw,38px);line-height:1.28;font-weight:700;margin:6px 0 12px}
+.lead .dek{margin-bottom:12px}
+.sec-stack{display:flex;flex-direction:column;gap:26px}
+.sec-story .ph{aspect-ratio:16/9;margin-bottom:10px}
+.sec-story h3{font-size:18px;line-height:1.3;font-weight:700;margin:4px 0 6px}
+.trend h2{font-family:var(--heading);font-size:23px;font-weight:700;margin-bottom:8px}
+.trend ol{list-style:none}
+.trend li{padding:14px 0;border-bottom:1px solid var(--line)}
+.trend li:last-child{border:0}
+.trend .kicker{display:block;margin-bottom:4px}
+.trend a.title-link{font-size:17px;line-height:1.32;font-weight:700;font-family:var(--heading);display:block}
+/* featured row that closes the hero */
+.feat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gut);border-top:1px solid var(--line);margin-top:32px;padding:28px 0 8px}
+.feat .ph{aspect-ratio:16/9;margin-bottom:10px}
+.feat h3{font-size:16.5px;line-height:1.32;font-weight:700;margin:4px 0 6px}
+
+/* trust strip */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);padding:13px 0;margin-top:36px}
+.trust .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--ink-600)}
+.trust b{color:var(--ink-900)}
+.trust .badge{width:22px;height:22px;border-radius:50%;background:var(--yellow);color:#000;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.trust a{font-weight:700;color:var(--ink-900);border-bottom:2px solid var(--yellow)}
+
+/* ================= HUBS (1 featured + 3) ================= */
+.hub-band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.hub .lead-card .ph{aspect-ratio:16/9;margin-bottom:12px}
+.hub .lead-card h3{font-size:21px;line-height:1.26;font-weight:700;margin:4px 0 8px}
+.rowlist{margin-top:16px}
+.row{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.row .ph{width:96px;height:68px;flex:none}
+.row h4{font-size:15.5px;line-height:1.32;font-weight:700;margin:1px 0 5px}
+
+/* ad slots */
+.adslot{padding:26px 0}
+.adslot .unit{max-width:970px;margin:0 auto;background:var(--bg-soft);border:1px dashed var(--line);height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-400)}
+.adlabel{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-400)}
+
+/* ================= SLIDER ================= */
+.slider-wrap{position:relative}
+.slider{display:flex;gap:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 280px;scroll-snap-align:start}
+.slide .ph{aspect-ratio:16/10;margin-bottom:10px}
+.slide h3{font-size:16px;line-height:1.32;font-weight:700;margin:4px 0 4px}
+.slider-zone{position:relative;min-width:0}
+.snav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink-900);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.snav-btn:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.snav-btn.prev{left:-16px}.snav-btn.next{right:-16px}
+.hero-grid>*,.media-grid>*,.hub-band .wrap>*,.ultimas .wrap>*{min-width:0}
+.slider{min-width:0}
+
+/* ================= MEDIA BAND ================= */
+.media{background:var(--surface-dark);color:#F2F0EE;padding:56px 0}
+.media .sec-head{border-color:var(--yellow)}
+.media .sec-head .all{color:#B5B0AE}
+.media-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px}
+.vid-lead > .ph{aspect-ratio:16/9;margin-bottom:12px;--ph-a:#3a3434;--ph-b:#191515}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.play span{width:62px;height:62px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;color:#000;font-size:21px;padding-left:4px}
+.dur{position:absolute;right:10px;bottom:10px;z-index:2;background:rgb(0 0 0/.72);color:#fff;font-size:12px;font-weight:600;padding:3px 8px}
+.vid-lead h3{font-size:22px;font-weight:700;line-height:1.28;margin:6px 0}
+.media .meta{color:#8A8A8A}
+.media .kicker{color:var(--yellow)}
+.media .slider .ph{--ph-a:#46403f;--ph-b:#241f1f;aspect-ratio:16/9}
+.media .slide{flex-basis:240px}
+.media .slide h4{font-size:14px;line-height:1.35;font-weight:600;margin-top:8px}
+.media .snav-btn{background:var(--surface-dark-2);border-color:#555;color:#F2F0EE}
+.media .snav-btn:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.podcast h3.cast{font-size:20px;font-weight:700;margin-bottom:14px}
+.epi{display:flex;gap:14px;align-items:center;background:var(--surface-dark-2);padding:12px;margin-bottom:12px}
+.epi .ph{width:128px;aspect-ratio:16/9;flex:none}
+.mini{position:absolute;left:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:var(--yellow);color:#000;font-size:9px;display:flex;align-items:center;justify-content:center;padding-left:2px;z-index:2}
+.epi h4{font-size:15px;font-weight:700;line-height:1.3;margin-bottom:3px}
+
+/* ================= GUIAS ================= */
+.guias{background:var(--bg-soft)}
+.az-row{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.gsearch{position:relative;flex:1;min-width:240px;max-width:300px}
+.gsearch input{width:100%;border:1px solid var(--line);background:var(--bg);padding:10px 14px 10px 38px;font-family:var(--text);font-size:14.5px;color:var(--ink-900)}
+.gsearch input:focus{border-color:var(--ink-900);outline:2px solid var(--yellow);outline-offset:1px}
+.gsearch .gicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);line-height:0;color:var(--ink-400);pointer-events:none}
+.gsearch ul{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);z-index:30;list-style:none;display:none;max-height:264px;overflow:auto}
+.gsearch ul.open{display:block}
+.gsearch li{padding:10px 14px;font-size:14.5px;cursor:pointer;border-top:1px solid var(--line)}
+.gsearch li:first-child{border-top:0}
+.gsearch li:hover,.gsearch li.sel{background:var(--bg-soft)}
+.gsearch li b{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:2px}
+.gsearch .none{color:var(--ink-400);cursor:default}
+.az{display:flex;gap:8px;flex-wrap:wrap}
+.az{gap:6px}
+.az a{font-family:var(--heading);font-weight:700;font-size:12.5px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);color:var(--ink-600)}
+.az a:hover{border-color:var(--ink-900);color:var(--ink-900)}
+/* guide cards: reference-entry layout (not the post-card pattern) —
+   padded card, text left, square photo right */
+.guias .slide{flex-basis:340px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:18px 18px 18px 20px}
+.guias .slide:hover{box-shadow:var(--shadow)}
+.guias .slide .ph{width:88px;aspect-ratio:1/1;flex:none;margin:0;order:2}
+.guias .gbody{padding:0;min-width:0}
+.guias h4{font-size:17px;font-weight:700;margin-bottom:4px}
+.guias .gbody .meta{margin-bottom:10px}
+.guias .go{font-size:13px;font-weight:700;font-family:var(--heading);border-bottom:2px solid var(--yellow);display:inline-block}
+
+/* ================= DOCUMENTÁRIOS ================= */
+.docs .tag{display:inline-block;background:var(--ink-900);color:var(--bg);font-family:var(--heading);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px}
+/* Stripe-style expanding feature slider: active card wide, the rest
+   collapse into graduated strips; caption + CTA swap below the row */
+.xhead{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+.xnav{display:flex;gap:10px}
+.xnav .snav-btn{position:static;transform:none}
+.xrow{--xgap:14px;display:flex;gap:var(--xgap);height:400px;overflow:hidden}
+.xc{position:relative;overflow:hidden;border:0;padding:0;cursor:pointer;background:none;border-bottom:4px solid var(--yellow);min-width:0;transition:flex .55s cubic-bezier(.5,0,.15,1),margin .55s cubic-bezier(.5,0,.15,1),transform .55s cubic-bezier(.5,0,.15,1),opacity .4s}
+/* coreografia Stripe: o card ativo apenas desliza para a esquerda e some
+   (sem fade, sem pan na arte) — o overflow:hidden da linha faz o recorte */
+.xc.exit{flex:0 0 0%;margin-left:calc(-1*var(--xgap));pointer-events:none;transform:translateX(-64px)}
+.xc.pre{flex:0 0 0%!important;margin-left:calc(-1*var(--xgap))!important}
+.xc.notrans{transition:none}
+.xc .art{position:absolute;inset:0;background:linear-gradient(135deg,var(--ph-a,#CFCBC8),var(--ph-b,#9C9694));background-size:cover;background-position:center}
+.xc .veil{position:absolute;inset:0;background:rgb(0 0 0/.28);opacity:1;transition:opacity .35s}
+/* card ativo largo (proporção de vídeo ~16:9 a 1320); faixas graduadas à direita;
+   a última distância fica oculta (largura 0) — sempre há um slide guardado fora da tela */
+.xc.act{flex:0 0 56%;cursor:default}
+.xc.act .veil{opacity:0}
+.xc.d1{flex:2 1 13%}
+.xc.d2{flex:1.4 1 9%}
+.xc.d3{flex:1 1 7%}
+.xc.d4{flex:.8 1 5%}
+.xc.hid{flex:0 0 0%;margin-left:calc(-1*var(--xgap));pointer-events:none}
+.xc .vid{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+/* iframe 65% maior que o card: corta a interface do YouTube (título, barra) */
+.xc .vid iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:165%;aspect-ratio:16/9;border:0}
+.xc .chip{position:absolute;top:14px;left:14px;z-index:3;background:var(--yellow);color:#000;font-family:var(--heading);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;opacity:0;transition:opacity .3s .12s}
+.xc.act .chip{opacity:1}
+.xc:focus-visible{outline-offset:-2px}
+/* legenda editorial: título grande à esquerda, descrição ao lado, CTA à direita */
+.xcap{display:flex;gap:48px;align-items:center;justify-content:space-between;margin-top:28px;min-height:96px}
+.xinfo{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;align-items:start;transition:opacity .22s}
+.xtitle{font-size:clamp(22px,2.3vw,30px);font-weight:700;line-height:1.15}
+.xdesc{font-size:16px;line-height:1.6;color:var(--ink-600);max-width:62ch}
+.xbtn{flex:none;display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;font-family:var(--heading);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:11px 22px 11px 12px;transition:background .2s,color .2s}
+.xbtn .pi{width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#000;display:inline-flex;align-items:center;justify-content:center;flex:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.xbtn .pi svg{margin-left:2px}
+.xbtn:hover{background:var(--yellow);color:#000}
+.xbtn:hover .pi{background:#000;color:var(--yellow);transform:scale(1.15)}
+[data-theme="dark"] .xbtn{background:var(--yellow);color:#000}
+[data-theme="dark"] .xbtn .pi{background:#000;color:var(--yellow)}
+[data-theme="dark"] .xbtn:hover{background:#fff}
+.rail-kicker{font-family:var(--heading);font-weight:700;font-size:13.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-600);margin:40px 0 16px}
+/* movie-release poster rail: full-bleed carousel, 2:3 covers,
+   hover deepens the shadow and reveals meta + CTA */
+.docs{overflow-x:clip}
+.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.bleed .slider{padding-left:max(calc((100vw - var(--maxw))/2 + var(--marg)), var(--marg));padding-right:max(calc((100vw - var(--maxw))/2 + var(--marg)), var(--marg));scroll-padding-left:max(calc((100vw - var(--maxw))/2 + var(--marg)), var(--marg))}
+.bleed .snav-btn.prev{left:18px}
+.bleed .snav-btn.next{right:18px}
+.docs .slide{flex-basis:216px}
+.doc-card .ph{aspect-ratio:2/3;margin:0;transition:box-shadow .25s}
+.doc-card:hover .ph{box-shadow:0 18px 40px rgb(0 0 0/.32)}
+.doc-card .grad{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgb(0 0 0/0) 32%,rgb(0 0 0/.5) 62%,rgb(0 0 0/.92));opacity:.78;transition:opacity .25s}
+.doc-card .dinfo{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px;transform:translateY(48px);transition:transform .28s}
+.doc-card .dinfo .kicker{color:var(--yellow)}
+.doc-card .dt{display:block;font-family:var(--heading);font-size:17px;font-weight:700;line-height:1.28;color:#fff;margin:5px 0 8px}
+.doc-card .dmeta{display:block;font-size:12.5px;color:rgb(255 255 255/.8);margin-bottom:10px;opacity:0;transition:opacity .22s}
+.doc-card .dcta{display:inline-block;font-family:var(--heading);font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;border-bottom:2px solid var(--yellow);opacity:0;transition:opacity .22s}
+.doc-card .dur{top:10px;right:10px;bottom:auto}
+.doc-card:hover .grad,.doc-card:focus-within .grad{opacity:1}
+.doc-card:hover .dinfo,.doc-card:focus-within .dinfo{transform:none}
+.doc-card:hover .dmeta,.doc-card:hover .dcta,.doc-card:focus-within .dmeta,.doc-card:focus-within .dcta{opacity:1}
+@media (hover:none){.doc-card .grad{opacity:1}.doc-card .dinfo{transform:none}.doc-card .dmeta,.doc-card .dcta{opacity:1}}
+
+/* ================= TRI-COLUMN (Mashable) ================= */
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.tri .col-head{border-top:3px solid var(--ink-900);padding-top:12px;margin-bottom:16px}
+.tri .col-head h3{font-size:21px;font-weight:700}
+.tri .ph{aspect-ratio:16/9;margin-bottom:12px}
+.tri h4{font-size:17px;line-height:1.3;font-weight:700;margin:4px 0 6px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{border-top:1px solid var(--line);padding:12px 0}
+.tri li a{font-family:var(--heading);font-size:15.5px;font-weight:700;line-height:1.35}
+.tri .more{font-family:var(--heading);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid var(--yellow);display:inline-block;margin-top:6px}
+
+/* ================= OPINIÃO (avatar left, O Globo ref) ================= */
+.opc{display:flex;gap:18px;align-items:flex-start}
+.opc .ava{width:64px;height:64px;border-radius:50%;flex:none;--ph-a:#9A9694;--ph-b:#4A4644;filter:grayscale(1)}
+.opc .ava::after,.opc .ava::before{display:none}
+.opc .name{font-family:var(--heading);font-weight:700;font-size:16px;display:block;margin-bottom:4px}
+.opc .name a{border-bottom:2px solid var(--yellow)}
+.opc h4{font-size:15.5px;font-weight:600;line-height:1.38}
+/* lead columnists (Drauzio + Mariana) carry more weight — headline grande */
+.op-leads{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:36px;padding-bottom:34px;border-bottom:1px solid var(--line)}
+.opc.lead .ava{width:112px;height:112px;border-radius:var(--radius)}
+.opc.lead .name{font-size:17px;margin-bottom:4px}
+.opc.lead .role{font-size:12px;color:var(--ink-400);font-family:var(--text);font-weight:500;display:block;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.opc.lead h4{font-size:25px;font-weight:700;line-height:1.24}
+.opc.lead .opdek{font-size:14.5px;line-height:1.55;color:var(--ink-600);margin-top:8px}
+/* 4 colunas no rodapé da seção (ref. B9): foto à esquerda + cartão */
+.op-more{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.opc.mini-col{background:var(--bg-soft);border-radius:var(--radius);overflow:hidden;gap:0;align-items:stretch}
+/* foto quadrada (1:1) como os retratos dos titulares — altura do cartão define o lado */
+.opc.mini-col .ava{width:auto;height:auto;aspect-ratio:1/1;align-self:stretch;border-radius:0}
+.opc.mini-col > div{padding:16px 18px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.opc.mini-col h4{order:1;font-size:16px;font-weight:700;line-height:1.3;font-family:var(--heading)}
+.opc.mini-col .name{order:2;font-family:var(--text);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-400);margin:0}
+.opc.mini-col .name a{border-bottom:0}
+.opc.mini-col .name a:hover{color:var(--ink-900)}
+
+/* ================= WEB STORIES ================= */
+.stories .slide{flex-basis:190px}
+.stories .slide .ph{aspect-ratio:9/16;margin-bottom:10px}
+.stories .stitle{font-family:var(--heading);font-weight:700;font-size:15px;display:block;margin-bottom:8px;border-bottom:2px solid var(--yellow);align-self:flex-start;display:inline-block}
+.stories .slide p{font-size:14.5px;line-height:1.45;color:var(--ink-900)}
+
+/* ================= WEB STORY PLAYER (simulação do formato Google) ================= */
+.sp{position:fixed;inset:0;z-index:120;background:rgb(10 9 9/.94);display:flex;align-items:center;justify-content:center}
+.sp[hidden]{display:none}
+.sp .stage{position:relative;height:min(94vh,820px);aspect-ratio:9/16;max-width:100vw;background:#000;overflow:hidden;box-shadow:0 24px 80px rgb(0 0 0/.6)}
+.sp .page{position:absolute;inset:0;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .25s;pointer-events:none}
+.sp .page.on{opacity:1;pointer-events:auto}
+.sp .page::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/.42),rgb(0 0 0/0) 28%,rgb(0 0 0/0) 44%,rgb(0 0 0/.88) 84%)}
+.sp .ptext{position:relative;z-index:2;padding:24px 22px 54px;color:#fff}
+.sp .ptext .kicker{color:var(--yellow)}
+.sp .ptext h3{font-size:26px;line-height:1.22;margin:8px 0 10px;color:#fff}
+.sp .ptext p{font-size:15.5px;line-height:1.55;color:rgb(255 255 255/.92)}
+.sp .scta{position:relative;z-index:6;display:inline-block;margin-top:16px;background:var(--yellow);color:#000;font-family:var(--heading);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:11px 18px}
+.sp .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:5px;z-index:5}
+.sp .bars i{height:3px;flex:1;background:rgb(255 255 255/.32);position:relative;overflow:hidden}
+.sp .bars i b{position:absolute;inset:0;width:0;background:var(--yellow)}
+.sp .bars i.done b{width:100%}
+.sp .bars i.cur b{animation:spfill var(--dur,5s) linear forwards}
+@keyframes spfill{from{width:0}to{width:100%}}
+.sp .sphead{position:absolute;top:24px;left:16px;right:12px;display:flex;align-items:center;gap:10px;z-index:5;color:#fff}
+.sp .sphead .t{font-family:var(--heading);font-weight:700;font-size:13px;letter-spacing:.04em;text-shadow:0 1px 8px rgb(0 0 0/.65)}
+.sp .spclose{margin-left:auto;background:rgb(0 0 0/.5);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+.sp .spclose:hover{background:rgb(0 0 0/.75)}
+.sp .nav{position:absolute;inset:0;z-index:4;display:flex}
+.sp .nav button{border:0;background:none;cursor:pointer;padding:0}
+.sp .nav .pv{flex:0 0 34%}
+.sp .nav .nx{flex:1}
+@media (max-width:680px){.sp .stage{height:100dvh;width:100vw;aspect-ratio:auto;border-radius:0}}
+
+/* ================= FERRAMENTAS ================= */
+.ferr{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gut)}
+.ferr h4{font-size:16px;font-weight:700;margin-bottom:10px}
+.ferr .tile{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.ferr .tile svg{width:70%;height:auto;display:block;transition:transform .2s}
+.ferr a:hover .tile svg{transform:translateY(-3px)}
+.ferr p{font-size:13.5px;color:var(--ink-600);line-height:1.45}
+.ferr a:hover h4{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* ================= PROJETOS EM DESTAQUE (bandas promocionais) =================
+   Componente reutilizável para lançamentos do Portal (filmes, séries, campanhas).
+   Variante .promo-y (amarela) para lançamentos; .promo-d (escura) para séries. */
+.promo{padding:54px 0}
+.promo .wrap{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
+.promo .kicker{margin-bottom:12px}
+.promo h2{font-size:clamp(24px,2.6vw,34px);font-weight:400;line-height:1.28}
+.promo h2 strong{font-weight:700}
+.promo .dek{margin-top:12px;max-width:54ch}
+.promo .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--heading);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:13px 22px;margin-top:24px}
+.promo .poster .ph{aspect-ratio:16/9}
+.promo-y{background:var(--yellow);color:#000}
+.promo-y .kicker,.promo-y .dek{color:rgb(0 0 0/.78)}
+.promo-y .btn{background:#000;color:#fff}
+.promo-y .btn:hover{background:#222}
+.promo-y .poster .ph{box-shadow:10px 10px 0 rgb(0 0 0/.88)}
+.promo-y .play span{background:#000;color:var(--yellow)}
+.promo-d{background:var(--surface-dark);color:#F2F0EE}
+.promo-d .kicker{color:var(--yellow)}
+.promo-d .dek{color:#B5B0AE}
+.promo-d .meta{color:#8A8A8A}
+.promo-d .btn{background:var(--yellow);color:#000}
+.promo-d .btn:hover{filter:brightness(1.05)}
+.promo-d .poster .ph{border-bottom:4px solid var(--yellow)}
+
+/* ================= NEWSLETTER (cartão branco sobre o amarelo) ================= */
+.news{background:var(--yellow);color:#000;padding:64px 0}
+.news .wrap{display:grid;grid-template-columns:6fr 5fr;gap:64px;align-items:center}
+.nkicker{display:inline-block;background:#000;color:var(--yellow);font-family:var(--heading);font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.news h2{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.16;margin-bottom:12px}
+.news .nsub{font-size:16.5px;line-height:1.55;max-width:46ch;color:rgb(0 0 0/.78)}
+.nbenefits{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:18px;font-family:var(--heading);font-weight:700;font-size:14px}
+.nbenefits span::before{content:"✓ "}
+.npanel{background:#fff;color:#111;border-radius:var(--radius);padding:30px;box-shadow:0 18px 48px rgb(0 0 0/.16)}
+.npanel h3{font-size:19px;font-weight:700;margin-bottom:16px;color:#111}
+.news form{display:flex;flex-direction:column;gap:10px}
+.news input{border:1.5px solid #E0DCD2;background:#fff;padding:14px 16px;font-family:var(--text);font-size:15px;min-width:0;border-radius:10px;color:#111}
+.news input:focus{border-color:#000;outline:2px solid var(--yellow);outline-offset:1px}
+.news input::placeholder{color:#9A958A}
+.news button{background:#000;color:var(--yellow);border:0;padding:15px;border-radius:10px;font-family:var(--heading);font-weight:700;font-size:14.5px;letter-spacing:.04em;cursor:pointer;transition:transform .15s,filter .2s}
+.news button:hover{filter:brightness(1.25)}
+.news button:active{transform:scale(.985)}
+.news .legal{font-size:12px;margin-top:12px;color:#8a8578}
+
+/* ================= ÚLTIMAS ================= */
+.ultimas .wrap{display:grid;grid-template-columns:8fr 4fr;gap:48px;align-items:start}
+.ult-list .row .ph{width:150px;height:96px}
+.ult-list .row{padding:18px 0}
+.ult-list .row h4{font-size:18px}
+.side{position:sticky;top:82px;display:flex;flex-direction:column;gap:28px}
+.box{border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.box h3{font-size:20px;font-weight:700;margin-bottom:10px}
+.box ol{list-style:none}
+.box li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+.box li:last-child{border:0;padding-bottom:4px}
+.box .n{font-family:var(--heading);font-weight:700;font-size:27px;line-height:1;color:var(--yellow);min-width:34px;text-align:center;font-variant-numeric:tabular-nums;margin-top:2px}
+.box a{font-family:var(--heading);font-size:15.5px;font-weight:600;line-height:1.42}
+/* carregar mais (Últimas) */
+.loadmore{display:block;width:100%;margin-top:14px;padding:15px;background:none;border:1.5px solid var(--line);border-radius:999px;font-family:var(--heading);font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--ink-900);cursor:pointer;transition:border-color .2s,background .2s}
+.loadmore:hover{border-color:var(--ink-900);background:var(--bg-soft)}
+.loadmore[disabled]{color:var(--ink-400);border-style:dashed;cursor:default;background:none}
+.side .unit{height:600px;background:var(--bg-soft);border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-400)}
+
+/* ================= FOOTER ================= */
+footer{background:var(--surface-dark);color:#B5B0AE;padding:56px 0 36px;margin-top:44px}
+.foot{display:grid;grid-template-columns:4fr 2fr 2fr 2fr;gap:40px;max-width:var(--maxw);margin:0 auto;padding:0 var(--marg)}
+footer .logo{color:#fff;margin-bottom:16px}
+footer .logo svg{height:22px}
+footer p{font-size:14px;line-height:1.6;max-width:40ch}
+footer h4{color:#fff;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none}
+footer li{margin-bottom:9px}
+footer a{font-size:14px;color:#B5B0AE}
+footer a:hover{color:#fff}
+.foot-base{max-width:var(--maxw);margin:36px auto 0;padding:22px var(--marg) 0;border-top:1px solid #312E2D;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1100px){
+  :root{--marg:32px}
+  .hero-grid{grid-template-columns:1fr 1fr}
+  .lead{grid-column:1/-1}
+  .trend{grid-column:1/-1}
+  .sec-stack{grid-column:1/-1;flex-direction:row;gap:var(--gut)}
+  .sec-stack .sec-story{flex:1}
+  .feat-row{grid-template-columns:repeat(2,1fr)}
+  .media-grid,.news .wrap,.ultimas .wrap,.promo .wrap{grid-template-columns:1fr}
+  .promo .wrap{gap:28px}
+  .xrow{height:320px}
+  .xinfo{grid-template-columns:1fr;gap:8px}
+  .op-more{grid-template-columns:1fr 1fr}
+  .side{position:static}
+  .tri{grid-template-columns:1fr;gap:36px}
+  .ferr{grid-template-columns:repeat(3,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+}
+@media (max-width:680px){
+  :root{--marg:16px}
+  section{padding:32px 0}
+  .hero-grid{grid-template-columns:1fr}
+  .sec-stack{flex-direction:column}
+  .hub-band .wrap{grid-template-columns:1fr;gap:36px}
+  .feat-row{grid-template-columns:repeat(2,1fr);gap:24px 16px}
+  .feat h3{font-size:15px}
+  .news form{flex-direction:column}
+  .cta{display:none}
+  .row .ph{width:84px;height:60px}
+  .ult-list .row .ph{width:110px;height:74px}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot>div:first-child{grid-column:1/-1}
+  .op-leads{grid-template-columns:1fr;gap:24px}
+  .op-more{grid-template-columns:1fr}
+  .ferr{grid-template-columns:1fr 1fr}
+  .promo{padding:40px 0}
+  .snav-btn{display:none}
+  .xnav{display:none}
+  .xrow{height:300px;gap:8px}
+  .xrow{--xgap:8px;height:260px}
+  .xc.act{flex:0 0 64%}
+  .xc.d1{flex:1.8 1 10%}
+  .xc.d2{flex:1.2 1 7%}
+  .xc.d3,.xc.d4{flex:1 1 5%}
+  .xcap{flex-direction:column;align-items:flex-start;gap:16px;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ================= SINGLE POST ================= */
+/* header não fica mais fixo ao rolar */
+header{position:static}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--yellow);z-index:80;transition:width .08s linear}
+.crumb{font-size:13px;color:var(--ink-400);padding:14px 0 6px;display:flex;gap:8px;flex-wrap:wrap}
+.crumb a:hover{color:var(--ink-900);text-decoration:underline;text-decoration-color:var(--yellow);text-underline-offset:3px}
+.crumb .sep{color:var(--line)}
+
+/* anúncios */
+.adlabel{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-400)}
+.ad-top{display:flex;flex-direction:column;align-items:center;gap:6px;margin:16px 0 6px}
+.ad-top .unit{width:100%;max-width:970px;height:90px;background:var(--bg-soft);border:1px dashed var(--line);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--ink-400);font-size:13px}
+.ad-mpu{height:250px;background:var(--bg-soft);border:1px dashed var(--line);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-400)}
+.ad-mpu span:last-child{font-size:13px}
+.ad-incontent{display:flex;flex-direction:column;align-items:center;gap:6px;margin:40px 0}
+.ad-incontent .unit{width:100%;max-width:580px;min-height:250px;background:var(--bg-soft);border:1px dashed var(--line);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--ink-400);font-size:13px}
+
+.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:start;padding-top:6px}
+.article-main{min-width:0;--fz:1}
+.article-head{max-width:none}
+.article-head .kicker{margin-bottom:12px}
+.article-head h1{font-size:clamp(29px,3.4vw,44px);line-height:1.18;font-weight:700;margin-bottom:16px}
+.article-head .dek{font-size:19px;line-height:1.55;color:var(--ink-600);margin-bottom:6px;max-width:78ch}
+.byline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.byline .ava{width:44px;height:44px;border-radius:50%;flex:none;filter:grayscale(1);--ph-a:#9A9694;--ph-b:#4A4644}
+.byline .ava::after,.byline .ava::before{display:none}
+.byline .who{font-size:13.5px;line-height:1.5;color:var(--ink-400);display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.byline .who b{font-family:var(--text);font-weight:600;font-size:14px;color:var(--ink-900)}
+.byline .who b a{border-bottom:2px solid var(--yellow)}.byline .who .sep{color:var(--line)}
+.byline .who .rev{color:var(--ink-600)}.byline .who .rev::before{content:"✓ ";color:var(--yellow);font-weight:700}
+.bspace{flex:1 1 20px}
+.share{display:flex;gap:8px}
+.share a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-600)}
+.share a:hover{border-color:var(--ink-900);color:var(--ink-900);background:var(--bg-soft)}
+.share svg{width:17px;height:17px}
+.lead-media{margin:26px 0 4px}
+.lead-media .ph{aspect-ratio:16/9;display:block}
+.credit{font-size:12.5px;color:var(--ink-400);margin-top:8px;line-height:1.5}
+
+/* barra de ferramentas de leitura (acessibilidade) */
+.atools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.listen{display:inline-flex;align-items:center;gap:10px;background:var(--ink-900);color:var(--bg);border:0;border-radius:999px;padding:8px 18px 8px 9px;font-family:var(--heading);font-weight:700;font-size:13px;cursor:pointer}
+.listen:hover{filter:brightness(1.1)}
+.listen .ic{width:28px;height:28px;border-radius:50%;background:var(--yellow);color:#000;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.listen .ic svg{width:13px;height:13px}
+.listen .pause{display:none}
+.listen.playing .play{display:none}
+.listen.playing .pause{display:inline-flex}
+.atools .spacer{flex:1 1 12px}
+.atools .lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-400);font-weight:600}
+.fz{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.fz button{background:none;border:0;cursor:pointer;color:var(--ink-600);font-family:var(--heading);font-weight:700;line-height:1;padding:8px 14px}
+.fz button+button{border-left:1px solid var(--line)}
+.fz button:hover{background:var(--bg-soft);color:var(--ink-900)}
+.fz button[aria-pressed="true"]{background:var(--ink-900);color:var(--bg)}
+.fz .sa{font-size:11px}.fz .sb{font-size:14px}.fz .sc{font-size:17px}
+
+/* resumo gerado por IA */
+.summary{border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:var(--radius);background:var(--bg-soft);padding:22px 26px;margin:26px 0 2px}
+.summary>summary.stag{display:flex;align-items:center;gap:8px;font-family:var(--heading);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-600);cursor:pointer;list-style:none;margin:0}.summary>summary.stag::-webkit-details-marker{display:none}.summary>summary.stag::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--ink-400);border-bottom:2px solid var(--ink-400);transform:rotate(45deg);transition:transform .2s}.summary[open]>summary.stag::after{transform:rotate(-135deg)}.summary[open]>summary.stag{margin-bottom:12px}
+.summary .stag .dot{width:20px;height:20px;border-radius:50%;background:var(--yellow);color:#000;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;letter-spacing:0}
+.summary h2{font-family:var(--heading);font-size:18px;font-weight:700;margin:0 0 10px}
+.summary ul{margin:0;padding-left:20px}
+.summary li{font-size:calc(15.5px*var(--fz,1));line-height:1.55;color:var(--ink-900);margin-bottom:7px}
+.summary .ai-note{font-size:12px;color:var(--ink-400);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+
+.prose{max-width:none;margin-top:30px}
+.prose p{font-size:calc(18px*var(--fz));line-height:1.72;margin:0 0 24px}
+.prose>p:first-of-type{font-size:calc(19px*var(--fz))}
+.prose h2{font-size:calc(26px*var(--fz));font-weight:700;line-height:1.25;margin:42px 0 12px;scroll-margin-top:30px}
+.prose h3{font-size:calc(20px*var(--fz));font-weight:700;margin:28px 0 8px}.prose h4{font-size:calc(17px*var(--fz));font-weight:700;margin:22px 0 6px;color:var(--ink-900)}.prose ol li::marker{font-family:var(--heading);font-weight:700;color:var(--ink-900)}.prose ol.steps{counter-reset:step;list-style:none;padding-left:0;margin:6px 0 24px;display:flex;flex-direction:column;gap:12px}.prose ol.steps li{counter-increment:step;position:relative;padding:3px 0 3px 50px;margin:0;line-height:1.55;font-size:calc(17px*var(--fz))}.prose ol.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#1a1205;font-family:var(--heading);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.prose a:not(.scta){border-bottom:2px solid var(--yellow)}
+.prose a:hover{background:var(--bg-soft)}.prose mark{background:rgba(249,191,0,.33);color:var(--ink-900);font-weight:700;padding:.2em .16em;border-radius:.25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.prose ul,.prose ol{margin:0 0 24px;padding-left:22px}
+.prose li{font-size:calc(18px*var(--fz));line-height:1.7;margin-bottom:9px}
+.prose strong{font-weight:700;color:var(--ink-900)}
+.prose figure{margin:34px 0}
+.prose figure .ph{aspect-ratio:16/9;display:block}
+.pullquote{margin:46px 0;padding:0}.pullquote::before{content:"";display:block;width:56px;height:6px;background:var(--ink-900);margin-bottom:22px}.pullquote blockquote{margin:0;font-family:var(--heading);font-weight:700;font-size:calc(31px*var(--fz,1));line-height:1.16;letter-spacing:-.01em;color:var(--ink-900)}.pullquote blockquote em{font-style:italic}.pullquote figcaption{margin-top:18px;font-family:var(--heading);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-600)}.pullquote figcaption em{font-style:italic;text-transform:none;letter-spacing:.02em;color:var(--ink-400)}.seealso{margin:38px 0;padding:22px 26px;background:var(--bg-soft);border-left:4px solid var(--yellow);border-radius:0 12px 12px 0}.seealso h3{font-family:var(--heading);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-600);margin:0 0 14px}.seealso ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}.seealso li{position:relative;padding-left:20px;font-size:calc(16px*var(--fz,1));line-height:1.45;color:var(--ink-900)}.seealso li::before{content:"›";position:absolute;left:0;top:-1px;color:var(--yellow);font-weight:700;font-size:18px}.seealso a{color:var(--ink-900);border-bottom:2px solid var(--yellow);font-weight:600}.seealso a:hover{border-color:var(--ink-900)}.seealso li b{font-weight:700}
+.infobox{background:var(--bg-soft);border-radius:var(--radius);padding:24px 28px;margin:36px 0;border-left:4px solid var(--yellow)}
+.infobox h3{font-family:var(--heading);font-size:calc(18px*var(--fz));font-weight:700;margin:0 0 10px}
+.infobox p{font-size:calc(16px*var(--fz));line-height:1.6;color:var(--ink-600);margin:0}
+.infobox ul{margin:10px 0 0;padding-left:20px}
+.infobox li{font-size:calc(16px*var(--fz));line-height:1.55;color:var(--ink-600);margin-bottom:6px}
+.tagrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}.tagrow .tlabel{font-family:var(--heading);font-weight:700;font-size:15px;color:var(--ink-900);margin-right:2px}
+.tagrow a{font-size:15px;font-weight:600;color:var(--ink-900);border-bottom:2px solid var(--yellow);padding-bottom:1px}.tagrow a:hover{border-color:var(--ink-900)}
+.tagrow a:hover{border-color:var(--ink-900);color:var(--ink-900)}
+.inline-news{background:var(--yellow);color:#000;border-radius:var(--radius);padding:28px 30px;margin:42px 0}
+.inline-news h3{font-family:var(--heading);font-size:22px;font-weight:700;margin:0 0 6px}
+.inline-news p{font-size:15px;color:rgb(0 0 0/.78);margin:0 0 16px}
+.inline-news form{display:flex;gap:10px;flex-wrap:wrap}
+.inline-news input{flex:1;min-width:200px;border:1.5px solid rgb(0 0 0/.2);background:#fff;border-radius:10px;padding:13px 15px;font-family:var(--text);font-size:15px;color:#111}
+.inline-news input:focus{outline:2px solid #000;outline-offset:1px}
+.inline-news button{background:#000;color:var(--yellow);border:0;border-radius:10px;padding:13px 24px;font-family:var(--heading);font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap}
+.inline-news button:hover{filter:brightness(1.3)}
+.refs{margin:42px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.refs h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-600);margin:0 0 12px}
+.refs ol{padding-left:20px}
+.refs li{font-size:14px;line-height:1.55;color:var(--ink-600);margin-bottom:8px}
+.author-card{display:flex;gap:20px;align-items:flex-start;background:var(--bg-soft);border-radius:var(--radius);padding:24px 26px;margin:40px 0 0}
+.author-card .ava{width:80px;height:80px;border-radius:50%;flex:none;filter:grayscale(1);--ph-a:#9A9694;--ph-b:#4A4644}
+.author-card .ava::after,.author-card .ava::before{display:none}
+.author-card .name{font-family:var(--heading);font-weight:700;font-size:18px;margin-bottom:2px}
+.author-card .name a{border-bottom:2px solid var(--yellow)}
+.author-card .role{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-400);margin-bottom:10px}
+.author-card p{font-size:14.5px;line-height:1.6;color:var(--ink-600);margin:0}
+.aside-col{position:sticky;top:24px;display:flex;flex-direction:column;gap:30px}
+.aside-col .box{border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.aside-col .unit{height:600px;background:var(--bg-soft);border:1px dashed var(--line);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-400)}
+.aside-col .unit span:last-child{font-size:13px}
+.related{border-top:3px solid var(--ink-900);padding-top:16px;margin-top:56px}
+.related .rh{font-size:23px;font-weight:700;margin-bottom:18px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.related .ph{aspect-ratio:16/9;margin-bottom:12px}
+.related h4{font-size:17px;line-height:1.32;font-weight:700;margin-top:4px}
+@media (max-width:1100px){
+  .article-layout{grid-template-columns:1fr;gap:0}
+  .aside-col{position:static;margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .aside-col .unit{height:280px}
+  .related-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .article-head h1{font-size:27px}
+  .aside-col{grid-template-columns:1fr}
+  .related-grid{grid-template-columns:1fr}
+  .atools{gap:10px}
+}
+
+/* ===== Audima (player de áudio) ===== */
+.audima{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:24px 0;background:var(--bg-soft)}
+.audima .ad-play{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--yellow);color:#1a1205;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.audima .ad-play svg{width:20px;height:20px}.audima .ad-play .i-play{margin-left:2px}
+.audima .ad-play .i-pause{display:none}
+.audima.playing .ad-play .i-play{display:none}
+.audima.playing .ad-play .i-pause{display:block}
+.audima .ad-mid{flex:1;min-width:0}
+.audima .ad-title{display:block;font-family:var(--heading);font-weight:700;font-size:13px;color:var(--ink-900);margin-bottom:8px}
+.audima .ad-track{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.audima .ad-prog{display:block;height:100%;width:0;background:var(--ink-900);border-radius:3px}
+.audima .ad-time{font-variant-numeric:tabular-nums;font-size:12px;color:var(--ink-400);flex:none}
+.audima .ad-rate{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:8px;font-family:var(--heading);font-weight:700;font-size:12px;color:var(--ink-600);padding:5px 9px;cursor:pointer}
+.audima .ad-rate:hover{border-color:var(--ink-900);color:var(--ink-900)}
+.audima .ad-brand{flex:none;font-size:12px;color:var(--ink-400)}.audima .ad-brand b{font-family:var(--heading);color:var(--ink-900)}
+@media(max-width:560px){.audima .ad-brand,.audima .ad-time{display:none}}
+/* ===== figura no conteúdo ===== */
+.post-figure{margin:32px 0}
+.post-figure .ph{aspect-ratio:16/9;border-radius:12px}
+.post-figure figcaption{font-size:13px;color:var(--ink-400);line-height:1.45;margin-top:10px;border-left:3px solid var(--line);padding-left:12px}
+.post-figure .credit{display:block;font-style:italic;margin-top:3px;color:var(--ink-400)}
+/* ===== YouTube (carrega só ao clicar) ===== */
+.embed-yt{margin:32px 0}
+.embed-yt .yt-frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.embed-yt .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.embed-yt .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.embed-yt .stage:not(.played)::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.3));z-index:1}
+.embed-yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:70px;height:70px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.embed-yt .stage:hover .play{transform:translate(-50%,-50%) scale(1.07)}
+.embed-yt .play svg{width:28px;height:28px;color:#1a1205;margin-left:4px}
+.embed-yt .stage.played .play,.embed-yt .stage.played .ph,.embed-yt .stage.played::after{display:none}
+.embed-yt figcaption{font-size:13px;color:var(--ink-400);margin-top:10px}
+/* ===== TikTok (simulação do embed) ===== */
+.embed-tiktok{margin:32px 0;display:flex;justify-content:center}
+.tiktok-card{width:100%;max-width:325px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.tiktok-card .tt-media{position:relative;aspect-ratio:9/16;background:linear-gradient(160deg,#26262b,#4a4a59)}
+.tiktok-card .tt-logo{position:absolute;top:12px;left:14px;color:#fff;font-family:var(--heading);font-weight:800;font-size:15px;letter-spacing:-.02em}
+.tiktok-card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.tiktok-card .play svg{width:24px;height:24px;color:#111;margin-left:3px}
+.tiktok-card .tt-foot{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.tiktok-card .tt-ava{width:34px;height:34px;border-radius:50%;background:var(--bg-soft);border:1px solid var(--line);flex:none}
+.tiktok-card .tt-user{font-family:var(--heading);font-weight:700;font-size:14px;line-height:1.25;color:var(--ink-900)}
+.tiktok-card .tt-user span{display:block;font-family:var(--text);font-weight:400;font-size:12px;color:var(--ink-400)}
+/* ===== Galeria / slideshow ===== */
+.gallery{margin:32px 0}
+.gallery .slides{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg-soft)}
+.gallery .slide{position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none}
+.gallery .slide.on{opacity:1;pointer-events:auto}
+.gallery .slide .ph{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto;border-radius:0}
+.gallery .gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gallery .gprev{left:12px}.gallery .gnext{right:12px}
+.gallery .gnav:hover{background:#fff}
+.gallery .gcount{position:absolute;top:12px;right:12px;z-index:3;background:rgba(0,0,0,.7);color:#fff;font-family:var(--heading);font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.gallery .cap{font-size:13px;color:var(--ink-400);margin-top:10px;min-height:1.3em}
+.gallery .dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.gallery .dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:.2s}
+.gallery .dots button.on{background:var(--yellow);width:22px;border-radius:4px}
+
+.prose .demo-label{font-family:var(--heading);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-400);margin:34px 0 10px;display:flex;align-items:center;gap:8px}.prose .demo-label::before{content:"";width:18px;height:3px;background:var(--yellow)}.combo{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;margin:6px 0 0}.combo .gallery{margin:0}.combo-body h3{margin-top:0}.combo-body ul{margin-bottom:0}@media(max-width:760px){.combo{grid-template-columns:1fr;gap:18px}}
+
+.tabbed{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);padding:0}.tabbed .tablist{display:flex;gap:4px;background:var(--bg-soft);padding:5px}.tabbed .tab{flex:1;border:0;background:none;cursor:pointer;font-family:var(--heading);font-weight:700;font-size:14px;color:var(--ink-600);padding:11px 8px;border-radius:10px;transition:.15s}.tabbed .tab:hover{color:var(--ink-900)}.tabbed .tab.on{background:var(--ink-900);color:var(--bg)}.tabbed .ranklist{list-style:none;margin:0;padding:0 18px 8px}.tabbed .ranklist li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.tabbed .ranklist li:last-child{border:0;padding-bottom:4px}.tabbed .ranklist .n{font-family:var(--heading);font-weight:700;font-size:27px;line-height:1;color:var(--yellow);min-width:34px;text-align:center;font-variant-numeric:tabular-nums;margin-top:2px}.tabbed .ranklist .title-link{font-family:var(--heading);font-size:15.5px;font-weight:600;line-height:1.42;color:var(--ink-900)}.tabbed .ranklist .title-link:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:2px}
+</style>
+</head>
+<body>
+
+<a href="#conteudo" style="position:absolute;left:-9999px" onfocus="this.style.left='16px';this.style.top='12px';this.style.zIndex='99'">Pular para o conteúdo</a>
+
+<!-- logotipo oficial (assets/logo-drauzio.svg) — letras em currentColor, filete do D em amarelo -->
+<svg style="display:none" aria-hidden="true"><symbol id="logo-dv" viewBox="0 0 236 38">
+  <path d="M59.0402 22.0256C61.0202 21.1302 62.4602 19.6977 63.3602 17.907C64.2602 16.1163 64.8002 14.1465 64.8002 11.8186C64.8002 9.4907 64.2602 7.34186 63.3602 5.73023C62.4602 3.93954 61.0202 2.50698 59.0402 1.61163C57.0602 0.537209 54.5402 0 51.6602 0H38.1602V37.9628H43.9202V23.6372H51.6602C51.8402 23.6372 51.8402 23.6372 52.0202 23.6372L59.7602 37.9628H66.2402L57.7802 22.5628C58.3202 22.3837 58.6802 22.2047 59.0402 22.0256ZM43.9202 4.83488H51.1202C53.1002 4.83488 54.5402 5.19302 55.8002 5.73023C57.0602 6.26744 57.7802 7.16279 58.3202 8.05814C58.8602 9.13256 59.2202 10.386 59.2202 11.8186C59.2202 13.2512 58.8602 14.5047 58.3202 15.4C57.7802 16.4744 56.8802 17.1907 55.8002 17.7279C54.5402 18.2651 53.1002 18.4442 51.3002 18.4442H44.1002L43.9202 4.83488Z" fill="currentColor"/>
+  <path d="M87.4798 0L73.7998 37.9628H79.9198L83.3398 27.9349H98.2798L101.7 37.9628H107.82L94.1398 0H87.4798ZM84.9598 23.1L90.5398 6.98372H90.8998L96.4798 23.1H84.9598Z" fill="currentColor"/>
+  <path d="M139.68 0V23.8163C139.68 25.607 139.32 27.0395 138.6 28.4721C137.88 29.7256 136.8 30.8 135.36 31.6954C133.92 32.4116 132.3 32.7698 130.32 32.7698C128.34 32.7698 126.72 32.4116 125.28 31.6954C123.84 30.9791 122.76 29.9047 122.04 28.4721C121.32 27.2186 120.96 25.607 120.96 23.8163V0L115.2 0V24.3535C115.2 27.0395 115.74 29.3674 117 31.3372C118.26 33.307 120.06 34.9186 122.22 36.1721C124.56 37.4256 127.08 37.9628 130.14 37.9628C133.2 37.9628 135.9 37.4256 138.06 36.1721C140.4 34.9186 142.02 33.486 143.28 31.3372C144.54 29.3674 145.08 27.0395 145.08 24.3535V0H139.68Z" fill="currentColor"/>
+  <path d="M180.18 3.76046V0H153V5.01395H173.16L153.18 34.0233V37.9628H180.36V32.9488H160.2L180.18 3.76046Z" fill="currentColor"/>
+  <path d="M193.5 0H187.74V37.9628H193.5V0Z" fill="currentColor"/>
+  <path d="M233.1 8.77442C231.66 5.9093 229.5 3.76047 226.98 2.32791C224.46 0.716279 221.4 0 218.16 0C214.92 0 211.86 0.716279 209.34 2.32791C206.82 3.93953 204.66 6.08837 203.22 8.77442C201.78 11.6395 201.06 15.0419 201.06 18.9814C201.06 22.9209 201.78 26.3233 203.22 29.1884C204.66 32.0535 206.82 34.2023 209.34 35.6349C211.86 37.0674 214.92 37.9628 218.16 37.9628C221.4 37.9628 224.46 37.2465 226.98 35.6349C229.5 34.2023 231.66 31.8744 233.1 29.1884C234.54 26.3233 235.26 22.9209 235.26 18.9814C235.26 15.0419 234.54 11.6395 233.1 8.77442ZM228.06 26.5023C226.98 28.4721 225.72 30.0837 223.92 31.1581C222.12 32.2326 220.32 32.7698 217.98 32.7698C215.82 32.7698 213.84 32.2326 212.04 31.1581C210.24 30.0837 208.98 28.4721 207.9 26.5023C206.82 24.5326 206.46 21.8465 206.46 18.9814C206.46 16.1163 207 13.4302 207.9 11.4605C208.98 9.4907 210.24 7.87907 212.04 6.80465C213.84 5.73023 215.64 5.19302 217.98 5.19302C220.14 5.19302 222.12 5.73023 223.92 6.80465C225.72 7.87907 226.98 9.4907 228.06 11.4605C229.14 13.4302 229.5 16.1163 229.5 18.9814C229.5 21.8465 229.14 24.5326 228.06 26.5023Z" fill="currentColor"/>
+  <path d="M5.76 0H0V32.9488H5.76V0Z" fill="#FCC104"/>
+  <path d="M28.44 8.77442C27 5.9093 25.02 3.76047 22.32 2.32791C19.62 0.716279 16.38 0 12.78 0H5.76V5.01395H12.42C15.12 5.01395 17.46 5.55116 19.44 6.62558C21.24 7.7 22.68 9.31163 23.76 11.2814C24.66 13.4302 25.2 15.9372 25.2 18.8023C25.2 21.8465 24.66 24.3535 23.76 26.3233C22.86 28.4721 21.42 29.9047 19.44 31.1581C17.46 32.2326 15.12 32.7698 12.24 32.7698H6.12H0V37.7837H12.24C16.02 37.7837 19.44 37.0674 22.14 35.4558C24.84 33.8442 27 31.6953 28.44 28.8302C29.88 25.9651 30.6 22.5628 30.6 18.6233C30.6 15.0419 29.88 11.6395 28.44 8.77442Z" fill="currentColor"/>
+</symbol></svg>
+
+<header>
+  <div class="topbar">
+    <button class="burger" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    <a class="logo" href="#" aria-label="Portal Drauzio — página inicial"><svg viewBox="0 0 236 38" role="img" aria-hidden="true" focusable="false"><use href="#logo-dv"/></svg></a>
+    <nav class="main" aria-label="Seções">
+      <a href="#">Doenças e Sintomas</a>
+      <a href="#">Saúde Mental</a>
+      <a href="#">Saúde da Mulher</a>
+      <a href="#">Bem-estar</a>
+      <a href="#">Alimentação</a>
+      <a href="#">Famílias</a>
+      <a href="#">Oncologia</a>
+      <a href="#">SUS</a>
+      <a href="#">Vídeos &amp; Podcasts</a>
+      <a href="#">Opinião</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" id="searchBtn" aria-label="Buscar sintoma, doença ou tratamento" aria-expanded="false" aria-controls="spanel"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
+      <a class="cta" href="#newsletter">Assine a newsletter</a>
+      <button class="icon-btn" id="themeToggle" aria-label="Alternar modo escuro">☾</button>
+    </div>
+  </div>
+  <!-- painel de busca (desliza abaixo do menu) -->
+  <div class="spanel" id="spanel" aria-hidden="true">
+    <div class="wrap">
+      <form class="srow" onsubmit="return false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <input id="hsearch" type="search" role="combobox" aria-expanded="false" aria-controls="hsearch-list" aria-autocomplete="list" autocomplete="off" placeholder="Busque por sintoma, doença ou tratamento…" aria-label="Buscar no Portal">
+        <button type="button" class="sclose" id="searchClose" aria-label="Fechar busca">✕</button>
+      </form>
+      <ul id="hsearch-list" class="hlist" role="listbox"></ul>
+      <div class="schips"><span>Mais buscados:</span><a href="#">Dengue</a><a href="#">Ansiedade</a><a href="#">Calculadora de IMC</a><a href="#">Menopausa</a><a href="#">Diabetes tipo 2</a><a href="#">Pare de fumar</a></div>
+    </div>
+  </div>
+</header>
+
+<!-- DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Menu principal" aria-hidden="true">
+  <div class="drawer-top">
+    <button class="drawer-close" id="menuClose" aria-label="Fechar menu">✕</button>
+    <a class="logo" href="#" aria-label="Portal Drauzio"><svg viewBox="0 0 236 38" aria-hidden="true" focusable="false"><use href="#logo-dv"/></svg></a>
+  </div>
+  <a class="feature hl" href="#">GUIAS DE SAÚDE A–Z</a>
+  <a class="feature" href="#">MARI ENTREVISTA</a>
+  <details>
+    <summary>Doenças e Sintomas</summary>
+    <div class="sub">
+      <a href="#">Índice A–Z</a><a href="#">Doenças raras</a><a href="#">Doenças infecciosas</a><a href="#">Medicamentos</a><a href="#">Exames</a><a class="allof" href="#">Ver tudo</a>
+    </div>
+  </details>
+  <details>
+    <summary>Saúde Mental</summary>
+    <div class="sub"><a href="#">Ansiedade e depressão</a><a href="#">Psiquiatria</a><a href="#">Terapias</a><a class="allof" href="#">Ver tudo</a></div>
+  </details>
+  <details>
+    <summary>Saúde da Mulher</summary>
+    <div class="sub"><a href="#">Ginecologia</a><a href="#">Gestação</a><a href="#">Climatério</a><a class="allof" href="#">Ver tudo</a></div>
+  </details>
+  <details>
+    <summary>Bem-estar</summary>
+    <div class="sub"><a href="#">Sono</a><a href="#">Alimentação</a><a href="#">Exercícios físicos</a><a href="#">Pare de fumar!</a><a class="allof" href="#">Ver tudo</a></div>
+  </details>
+  <details>
+    <summary>Famílias</summary>
+    <div class="sub"><a href="#">Saúde da criança</a><a href="#">Saúde íntima</a><a href="#">Longevidade</a><a class="allof" href="#">Ver tudo</a></div>
+  </details>
+  <details>
+    <summary>Oncologia</summary>
+    <div class="sub"><a href="#">Prevenção e rastreamento</a><a href="#">Tratamentos</a><a class="allof" href="#">Ver tudo</a></div>
+  </details>
+  <details>
+    <summary>SUS</summary>
+    <div class="sub"><a href="#">Campanhas e vacinação</a><a href="#">Políticas de saúde</a><a class="allof" href="#">Ver tudo</a></div>
+  </details>
+  <details>
+    <summary>Vídeos &amp; Podcasts</summary>
+    <div class="sub"><a href="#">Trocando Ideia</a><a href="#">DrauzioCast</a><a href="#">Mari Entrevista</a><a class="allof" href="#">Ver tudo</a></div>
+  </details>
+  <details>
+    <summary>Opinião</summary>
+    <div class="sub"><a href="#">Drauzio Varella</a><a href="#">Mariana Varella</a><a href="#">Colunistas</a></div>
+  </details>
+  <details>
+    <summary>Institucional</summary>
+    <div class="sub"><a href="#">Biografia</a><a href="#">Livros</a><a href="#">Conheça a equipe</a><a href="#">Política editorial</a><a href="#">Contato</a><a href="#">Comercial</a></div>
+  </details>
+</aside>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<main id="conteudo">
+<article>
+  <!-- CAPA full-bleed (imagem ocupa toda a largura) -->
+  <div class="esp-cover" aria-hidden="true" style="background-image:url('assets/covers/incontinencia-homens.png')"></div>
+
+  <!-- CABEÇALHO centralizado -->
+  <header class="esp-head--center">
+    <span class="esp-kicker">Especial</span>
+    <h1>Incontinência urinária em homens: por que muitos ignoram os sintomas?</h1>
+    <p class="dek">Mais comum do que se imagina, a incontinência masculina ainda é cercada de tabu — e o silêncio atrasa diagnósticos simples e tratamentos eficazes.</p>
+    <p class="esp-pub">Publicado em 03 de agosto de 2026</p>
+    <div class="sponsor">
+      <span class="lbl">Conteúdo oferecido por</span>
+      <span class="chip"><img src="assets/sponsors/logo-tena.png" alt="TENA" /></span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="article-layout esp-single">
+      <div class="article-main esp-prose-wrap">
+        <!-- título, dek, autoria, imagem e patrocinador estão no hero/capa acima -->
+        <div class="post-share post-share--end" aria-label="Compartilhar">
+          <a href="#" aria-label="Compartilhar no X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" aria-label="Compartilhar no Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg></a>
+          <a href="#" aria-label="Compartilhar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.87 11.87 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.515 5.26l-.999 3.648zM17.5 14.382c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.149-.173.198-.297.298-.495.099-.198.05-.372-.025-.521-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+          <a href="#" aria-label="Copiar link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+        </div>
+
+        <!-- AUDIMA: em produção, substitua este bloco pelo embed oficial do Audima (script + container). -->
+        <div class="audima" id="audima" aria-label="Ouça este conteúdo (Audima)">
+          <button class="ad-play" id="audimaPlay" type="button" aria-pressed="false" aria-label="Ouvir este conteúdo">
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+          <div class="ad-mid"><span class="ad-title">Ouça este conteúdo</span><div class="ad-track"><span class="ad-prog" id="audimaProg"></span></div></div>
+          <span class="ad-time" id="audimaTime">0:00</span>
+          <button class="ad-rate" id="audimaRate" type="button" aria-label="Velocidade de leitura">1x</button>
+          <span class="ad-brand">por <b>Audima</b></span>
+        </div>
+
+        <details class="summary" open aria-label="Resumo da matéria">
+          <summary class="stag"><span class="dot">IA</span> Resumo rápido</summary>
+          <h2>Em poucos pontos</h2>
+          <ul>
+            <li>O câncer de pâncreas costuma ser descoberto tarde porque o órgão fica em posição profunda e os sintomas iniciais são vagos.</li>
+            <li>Sinais de alerta incluem icterícia sem dor, perda de peso inexplicada, dor abdominal que irradia para as costas e diabetes de início recente.</li>
+            <li>Não há rastreamento populacional; o diagnóstico combina exames de imagem, marcadores e biópsia.</li>
+            <li>A cirurgia tem maior potencial curativo quando o tumor é detectado cedo; não fumar é a principal medida de prevenção.</li>
+          </ul>
+          <p class="ai-note">Resumo gerado por inteligência artificial a partir do texto e revisado pela redação do Portal.</p>
+        </details>
+
+        <div class="prose" id="articleBody">
+          <p>O <a href="#">câncer de pâncreas</a> é frequentemente chamado de <mark>"tumor silencioso"</mark>, e não por acaso. Na maioria dos casos, ele só provoca sintomas perceptíveis quando já atingiu um estágio avançado — o que reduz drasticamente as chances de um <a href="#">tratamento curativo</a>. Compreender <strong>por que isso acontece</strong> ajuda a explicar tanto a gravidade da doença quanto a importância de não ignorar certos sinais.</p>
+
+          <p>Diferentemente de tumores que se manifestam cedo com dor ou sangramento evidente, o pâncreas trabalha escondido. Localizado no fundo do abdome, atrás do estômago, ele não dá pistas fáceis quando algo começa a dar errado.</p>
+
+          <h2>Por que o diagnóstico costuma ser tardio</h2>
+          <p>Três fatores se combinam para atrasar a descoberta da doença. O primeiro é <strong>anatômico</strong>: o pâncreas <mark>fica em uma região profunda, sem contato direto com a parede abdominal</mark>, de modo que pequenos tumores não são percebidos ao toque nem causam desconforto perceptível no início.</p>
+          <p>O segundo é <strong>biológico</strong>: o adenocarcinoma pancreático, o tipo mais comum, tende a crescer e a se espalhar rapidamente, muitas vezes antes que qualquer sintoma apareça. O terceiro é <strong>clínico</strong>: quando os sintomas surgem, eles costumam ser vagos — perda de apetite, cansaço, desconforto abdominal — e facilmente confundidos com problemas digestivos comuns.</p>
+
+          <figure class="pullquote">
+            <blockquote>“Quando o câncer de pâncreas dá sinais claros, na maioria das vezes a doença <em>já avançou</em>. Por isso, atenção aos sintomas sutis é tão importante.”</blockquote>
+            <figcaption>Dr.ª Helena Prado, <em>oncologista</em></figcaption>
+          </figure>
+
+          <figure class="post-figure">
+            <span class="ph bar" data-img="fig2" aria-hidden="true"></span>
+            <figcaption>Exames de imagem ajudam a localizar o tumor, mas a posição profunda do pâncreas dificulta a detecção precoce. <span class="credit">Foto: Banco de imagens</span></figcaption>
+          </figure>
+
+          <h2>Sinais e sintomas que merecem atenção</h2>
+          <p>Embora não existam sintomas exclusivos da doença, alguns sinais — especialmente quando aparecem juntos ou persistem — justificam uma avaliação médica:</p>
+          <ul>
+            <li><strong>Icterícia</strong> (pele e olhos amarelados), geralmente sem dor, quando o tumor obstrui o ducto biliar;</li>
+            <li><strong>Perda de peso inexplicada</strong> e perda de apetite;</li>
+            <li><strong>Dor</strong> na parte superior do abdome que se irradia para as costas;</li>
+            <li>Fezes claras e urina escura;</li>
+            <li>Aparecimento recente de <strong>diabetes</strong> em adultos sem fatores de risco, ou piora súbita de um diabetes já existente.</li>
+          </ul>
+          <p>Nenhum desses sinais significa, isoladamente, que a pessoa tem câncer de pâncreas — todos têm causas muito mais comuns. Mas a combinação ou a persistência deles é um motivo legítimo para procurar orientação.</p>
+
+          <div class="ad-incontent" role="complementary" aria-label="Publicidade">
+            <span class="adlabel">Publicidade</span>
+            <div class="unit">Anúncio no meio do conteúdo · 580 × 250</div>
+          </div>
+
+          <aside class="seealso" aria-label="Veja também">
+            <h3>Veja também</h3>
+            <ul>
+              <li><b>Prevenção:</b> <a href="#">Como o cigarro aumenta o risco de vários tipos de câncer</a></li>
+              <li><a href="#">Icterícia: o que a pele e os olhos amarelados podem indicar</a></li>
+              <li><b>Exames:</b> <a href="#">Quando a tomografia e a ressonância são indicadas</a></li>
+            </ul>
+          </aside>
+
+          <h2>Fatores de risco</h2>
+          <p>Alguns fatores aumentam a probabilidade de desenvolver a doença, ainda que muitos casos ocorram sem causa identificável:</p>
+          <ul>
+            <li><strong>Tabagismo</strong> — o fator de risco evitável mais importante;</li>
+            <li>Idade avançada (a maioria dos casos ocorre após os 60 anos);</li>
+            <li>Diabetes de longa data e obesidade;</li>
+            <li>Pancreatite crônica;</li>
+            <li>Histórico familiar e algumas síndromes genéticas hereditárias.</li>
+          </ul>
+
+          <div class="inline-news" role="complementary" aria-label="Assine a newsletter">
+            <h3>Saúde explicada com calma, ciência e clareza</h3>
+            <p>Receba toda quinta o que é fato, o que é mito e o que importa para a sua saúde.</p>
+            <form onsubmit="return false">
+              <label for="inews" style="position:absolute;left:-9999px">Seu e-mail</label>
+              <input id="inews" type="email" placeholder="Seu melhor e-mail" required>
+              <button type="submit">Assinar grátis</button>
+            </form>
+          </div>
+
+          <figure class="embed-yt">
+            <!-- YouTube: troque 1M2U9DFTpZ4 pelo ID real do vídeo -->
+            <div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/1M2U9DFTpZ4?rel=0" title="Vídeo: rastreamento e diagnóstico" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>
+            <figcaption>Vídeo: como funciona o rastreamento e por que o diagnóstico precoce é desafiador.</figcaption>
+          </figure>
+
+          <h2>Como é feito o diagnóstico</h2>
+          <p>Não existe, até o momento, um exame de rastreamento populacional para o câncer de pâncreas — diferentemente do que ocorre com os cânceres de mama, colo do útero ou intestino. A investigação começa quando há sintomas ou achados suspeitos e costuma combinar <strong>exames de imagem</strong> (tomografia, ressonância e ultrassonografia endoscópica), <strong>marcadores tumorais</strong> no sangue, como o CA 19-9, e, quando necessário, a <strong>biópsia</strong> para confirmação.</p>
+          <p>Em pessoas com forte histórico familiar ou síndromes genéticas conhecidas, equipes especializadas podem indicar acompanhamento individualizado — uma decisão sempre tomada caso a caso.</p>
+
+          <!-- TIKTOK: em produção use o blockquote.tiktok-embed oficial + https://www.tiktok.com/embed.js -->
+          <figure class="embed-tiktok">
+            <div class="tiktok-card">
+              <div class="tt-media"><span class="tt-logo">TikTok</span><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>
+              <div class="tt-foot"><span class="tt-ava"></span><span class="tt-user">@drauziovarella<span>Sinais de alerta que merecem atenção · #saúde</span></span></div>
+            </div>
+          </figure>
+
+          <h2>Tratamentos disponíveis</h2>
+          <p>A conduta depende do estágio em que a doença é descoberta. Quando o tumor está restrito ao pâncreas e pode ser removido, a <strong>cirurgia</strong> é o tratamento com maior potencial curativo, frequentemente combinada à quimioterapia. Em estágios mais avançados, o foco se desloca para <strong>controlar a progressão e os sintomas</strong>, preservando a qualidade de vida, por meio de quimioterapia, radioterapia e cuidados de suporte.</p>
+          <p>Os avanços recentes em quimioterapia e em terapias dirigidas a alterações genéticas específicas vêm ampliando, aos poucos, as opções disponíveis — especialmente para subgrupos de pacientes.</p>
+
+          <!-- Exemplos de formatação: lista numerada + níveis de título -->
+          <h2>Lista numerada</h2>
+          <p>Passos recomendados após receber o diagnóstico:</p>
+          <ol class="steps">
+            <li>Procure um oncologista para confirmar o estágio da doença.</li>
+            <li>Reúna os exames de imagem e laboratoriais já realizados.</li>
+            <li>Converse sobre as opções de tratamento e seus objetivos.</li>
+            <li>Organize uma rede de apoio com família e profissionais de saúde.</li>
+          </ol>
+
+          <h2>Opções de título</h2>
+          <p>Os níveis de título disponíveis para estruturar o conteúdo:</p>
+          <h2>Título de seção · H2</h2>
+          <p>Use para dividir os grandes blocos da matéria.</p>
+          <h3>Subtítulo · H3</h3>
+          <p>Use para subdividir uma seção em tópicos.</p>
+          <h4>Destaque menor · H4</h4>
+          <p>Use para detalhes ou itens dentro de um tópico.</p>
+
+          <figure class="gallery" aria-roledescription="carrossel" aria-label="Galeria de imagens">
+            <div class="slides">
+              <div class="slide on"><span class="ph" data-img="fig2" aria-hidden="true"></span></div>
+              <div class="slide"><span class="ph" data-img="lung" aria-hidden="true"></span></div>
+              <div class="slide"><span class="ph" data-img="ovary" aria-hidden="true"></span></div>
+              <button class="gnav gprev" type="button" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+              <button class="gnav gnext" type="button" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+              <span class="gcount"><span class="gi">1</span>/3</span>
+            </div>
+            <figcaption class="cap">Ilustração 1 — anatomia e localização do pâncreas.</figcaption>
+            <div class="dots" role="tablist" aria-label="Selecionar imagem"></div>
+          </figure>
+
+          <div class="infobox">
+            <h3>Quando procurar um médico</h3>
+            <p>Procure avaliação se você apresentar, sobretudo de forma persistente ou combinada:</p>
+            <ul>
+              <li>Pele ou olhos amarelados sem dor;</li>
+              <li>Perda de peso sem explicação aparente;</li>
+              <li>Dor na parte superior do abdome que se irradia para as costas;</li>
+              <li>Diabetes de início recente sem fatores de risco conhecidos.</li>
+            </ul>
+          </div>
+
+          <p>O câncer de pâncreas continua sendo um dos grandes desafios da oncologia, mas conhecimento e atenção fazem diferença. Não fumar, manter um peso saudável e não ignorar sinais persistentes são atitudes ao alcance de todos.</p>
+
+          <section class="refs" aria-label="Referências">
+            <h3>Referências</h3>
+            <ol>
+              <li>Instituto Nacional de Câncer (INCA). <em>Câncer de pâncreas</em>. Ministério da Saúde, 2025.</li>
+              <li>American Cancer Society. <em>Pancreatic Cancer: Detection, Diagnosis &amp; Staging</em>, 2024.</li>
+              <li>Sociedade Brasileira de Oncologia Clínica (SBOC). <em>Diretrizes de tratamento</em>, 2024.</li>
+            </ol>
+          </section>
+
+          <div class="tagrow">
+            <span class="tlabel">Temas</span><a href="#">Câncer</a><a href="#">Oncologia</a><a href="#">Prevenção</a><a href="#">Sintomas</a><a href="#">Diagnóstico</a>
+          </div>
+
+          <div class="author-card">
+            <span class="ph ava" aria-hidden="true"></span>
+            <div>
+              <p class="name"><a href="#">Dr.ª Helena Prado</a></p>
+              <p class="role">Oncologista · Revisão médica</p>
+              <p>Médica oncologista, integra o conselho editorial do Portal Drauzio Varella e revisa os conteúdos da editoria de Oncologia. Todo o material publicado passa por checagem de fontes e revisão por especialistas.</p>
+            </div>
+          </div>
+          <div class="post-share post-share--end" aria-label="Compartilhar esta matéria">
+            <a href="#" aria-label="Compartilhar no X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" aria-label="Compartilhar no Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg></a>
+            <a href="#" aria-label="Compartilhar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.87 11.87 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448zM6.597 20.13c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.515 5.26l-.999 3.648zM17.5 14.382c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.521.149-.173.198-.297.298-.495.099-.198.05-.372-.025-.521-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg></a>
+            <a href="#" aria-label="Copiar link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+          </div>
+          <div class="esp-disclaimer">
+            <b>Conteúdo patrocinado.</b> Este material foi produzido pela equipe editorial do Portal Drauzio Varella com patrocínio da <b>TENA Brasil</b>. O patrocinador não interfere na apuração nem na revisão médica das informações. Este conteúdo tem caráter informativo e não substitui uma consulta médica.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <section class="related" aria-label="Mais matérias sobre o tema">
+      <h2 class="rh">Mais matérias sobre Saúde Íntima</h2>
+      <div class="related-grid">
+        <article>
+          <a class="ph bar" data-img="fig2" href="#" aria-hidden="true" tabindex="-1"></a>
+          <a class="kicker" href="#">Saúde Íntima</a>
+          <h4><a class="title-link" href="#">Incontinência urinária: causas, tipos e quando procurar ajuda</a></h4>
+        </article>
+        <article>
+          <a class="ph bar" data-img="muscle" href="#" aria-hidden="true" tabindex="-1"></a>
+          <a class="kicker" href="#">Bem-estar</a>
+          <h4><a class="title-link" href="#">Exercícios de Kegel: como fortalecer o assoalho pélvico</a></h4>
+        </article>
+        <article>
+          <a class="ph bar" data-img="lung" href="#" aria-hidden="true" tabindex="-1"></a>
+          <a class="kicker" href="#">Urologia</a>
+          <h4><a class="title-link" href="#">Próstata aumentada: sintomas urinários que merecem atenção</a></h4>
+        </article>
+      </div>
+    </section>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a class="logo" href="index.html" aria-label="Portal Drauzio"><svg viewBox="0 0 236 38" aria-hidden="true" focusable="false"><use href="#logo-dv"/></svg></a>
+      <p>Informação de saúde com rigor científico, linguagem acessível e revisão médica — desde 1996 ao lado dos brasileiros.</p>
+    </div>
+    <div><h4>Seções</h4><ul><li><a href="#">Doenças e Sintomas</a></li><li><a href="#">Saúde Mental</a></li><li><a href="#">Saúde da Mulher</a></li><li><a href="#">Longevidade</a></li><li><a href="#">Oncologia</a></li><li><a href="#">SUS</a></li></ul></div>
+    <div><h4>Institucional</h4><ul><li><a href="#">Biografia</a></li><li><a href="#">Conheça a equipe</a></li><li><a href="#">Política editorial</a></li><li><a href="#">Contato</a></li><li><a href="#">Comercial</a></li></ul></div>
+    <div><h4>Siga o Portal</h4><ul><li><a href="#">YouTube</a></li><li><a href="#">Instagram</a></li><li><a href="#">Spotify</a></li><li><a href="#">TikTok</a></li><li><a href="#">Newsletter</a></li></ul></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Portal Drauzio Varella · Em parceria com UOL</span>
+    <span>O conteúdo deste site não substitui consulta médica.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const KEY='dv-theme';
+  const btn=document.getElementById('themeToggle');
+  const prefers=window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function apply(t){document.documentElement.setAttribute('data-theme',t);btn.textContent=t==='dark'?'☀':'☾'}
+  apply(localStorage.getItem(KEY)||(prefers?'dark':'light'));
+  btn.addEventListener('click',()=>{const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';localStorage.setItem(KEY,next);apply(next);});
+
+  const drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay'),
+        open=document.getElementById('menuBtn'),close=document.getElementById('menuClose');
+  function setDrawer(on){document.body.classList.toggle('drawer-open',on);drawer.setAttribute('aria-hidden',String(!on));open.setAttribute('aria-expanded',String(on));(on?close:open).focus();}
+  open.addEventListener('click',()=>setDrawer(true));
+  close.addEventListener('click',()=>setDrawer(false));
+  overlay.addEventListener('click',()=>setDrawer(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('drawer-open'))setDrawer(false)});
+
+  const DOENCAS=['Alzheimer','Anemia','Ansiedade','Artrite','Asma','Autismo (TEA)','AVC (derrame)','Bronquite','Câncer de mama','Câncer de pâncreas','Câncer de próstata','Catapora','Chikungunya','Cistite','Colesterol alto','Covid-19','Dengue','Depressão','Diabetes tipo 2','Diarreia','Endometriose','Enxaqueca','Gastrite','Gripe (influenza)','Hepatite','Hipertensão (pressão alta)','HPV','Infecção urinária','Insônia','Lúpus','Menopausa','Obesidade','Osteoporose','Pneumonia','Refluxo','Rinite','TDAH','Tuberculose','Zika'];
+  const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  function attachAuto(inp,list){
+    if(!inp||!list)return;let sel=-1,items=[];
+    function closeList(){list.classList.remove('open');inp.setAttribute('aria-expanded','false');sel=-1}
+    function render(){
+      const q=norm(inp.value.trim());if(q.length<2){closeList();return}
+      items=DOENCAS.filter(d=>norm(d).includes(q)).slice(0,7);list.innerHTML='';
+      if(!items.length){list.innerHTML='<li class="none">Nenhum resultado — veja o índice A–Z</li>';}
+      else{items.forEach(d=>{const li=document.createElement('li');li.setAttribute('role','option');const ix=norm(d).indexOf(q);li.innerHTML=d.slice(0,ix)+'<b>'+d.slice(ix,ix+q.length)+'</b>'+d.slice(ix+q.length);li.addEventListener('mousedown',e=>{e.preventDefault();inp.value=d;closeList()});list.appendChild(li);});}
+      list.classList.add('open');inp.setAttribute('aria-expanded','true');sel=-1;
+    }
+    function mark(){[...list.children].forEach((li,i)=>li.classList.toggle('sel',i===sel))}
+    inp.addEventListener('input',render);inp.addEventListener('focus',render);
+    inp.addEventListener('blur',()=>setTimeout(closeList,120));
+    inp.addEventListener('keydown',e=>{if(!list.classList.contains('open'))return;if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,items.length-1);mark()}else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);mark()}else if(e.key==='Enter'&&sel>=0){e.preventDefault();inp.value=items[sel];closeList()}else if(e.key==='Escape'){closeList()}});
+  }
+  attachAuto(document.getElementById('hsearch'),document.getElementById('hsearch-list'));
+  const sbtn=document.getElementById('searchBtn'),spanel=document.getElementById('spanel'),
+        hin=document.getElementById('hsearch'),scl=document.getElementById('searchClose');
+  function setSearch(on){document.body.classList.toggle('search-open',on);spanel.setAttribute('aria-hidden',String(!on));sbtn.setAttribute('aria-expanded',String(on));if(on)setTimeout(()=>hin.focus(),140);else{hin.value='';hin.blur()}}
+  sbtn.addEventListener('click',()=>setSearch(!document.body.classList.contains('search-open')));
+  scl.addEventListener('click',()=>{setSearch(false);sbtn.focus()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('search-open'))setSearch(false)});
+  document.addEventListener('click',e=>{if(document.body.classList.contains('search-open')&&!e.target.closest('header'))setSearch(false)});
+
+  /* reading progress */
+  const prog=document.getElementById('progress');
+  const art=document.querySelector('.article-main');
+  function onScroll(){if(!art)return;const start=art.offsetTop,total=art.offsetHeight-window.innerHeight+200;const p=Math.min(1,Math.max(0,(window.scrollY-start+120)/total));prog.style.width=(p*100)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
+
+  /* === ACESSIBILIDADE: tamanho da fonte === */
+
+  /* (player de áudio: agora é o Audima — ver bloco .audima) */
+
+  /* fotos reais (CDN do portal) com gradiente de fallback */
+  const B='https://portaldrauziovarella.nyc3.digitaloceanspaces.com/wp-content/uploads/';
+  const P={
+    lead:'2026/06/10150602/Depositphotos_755026854_XL-copia2.jpg',
+    fig2:'2025/03/28130521/2025_03_DRAUZIO_RD_MATERIA_ILUSTRADA_Quando_comecamos_envelhecer_thumb-1000x563.jpg',
+    muscle:'2026/03/06121148/2026_03_DRAUZIO_FRIA_Aerobico-e-mais-eficaz-do-que-musculacao-para-tratamento-da-artrose_1200X676_JuliaLarson-1000x563.jpg',
+    lung:'2025/04/16142754/Depositphotos_620927784_XL-copia2-1000x563.jpg',
+    ovary:'2024/12/11195602/Depositphotos_546237892_XL-copia2-1000x563.jpg'
+  };
+  function img(id,k){const el=document.getElementById(id);if(!el||!P[k])return;el.classList.add('img');el.style.backgroundImage="url('"+B+P[k]+"'), linear-gradient(135deg, var(--ph-a,#cfcbc8), var(--ph-b,#9c9694))";}
+  img('leadimg','lead');img('rel1','muscle');img('rel2','lung');img('rel3','ovary');
+
+  /* ---- imagens [data-img] (galeria, vídeo, figura) ---- */
+  document.querySelectorAll('[data-img]').forEach(function(el){var k=el.getAttribute('data-img');if(!P[k]||el.classList.contains('img'))return;el.classList.add('img');el.style.backgroundImage="url('"+B+P[k]+"'), linear-gradient(135deg,var(--ph-a,#cfcbc8),var(--ph-b,#9c9694))";});
+  /* ---- Audima (simulação de reprodução) ---- */
+  (function(){var a=document.getElementById('audima');if(!a)return;
+    var btn=document.getElementById('audimaPlay'),prog=document.getElementById('audimaProg'),tEl=document.getElementById('audimaTime'),rEl=document.getElementById('audimaRate');
+    var DUR=214,t=0,timer=null,spd=1;
+    function fmt(x){var m=Math.floor(x/60),s=Math.floor(x%60);return m+':'+(s<10?'0':'')+s;}
+    function tick(){t+=0.25*spd;if(t>=DUR){t=DUR;toggle();}prog.style.width=(t/DUR*100)+'%';tEl.textContent=fmt(t);}
+    function toggle(){if(timer){clearInterval(timer);timer=null;a.classList.remove('playing');btn.setAttribute('aria-pressed','false');}else{timer=setInterval(tick,250);a.classList.add('playing');btn.setAttribute('aria-pressed','true');}}
+    btn.addEventListener('click',toggle);
+    rEl.addEventListener('click',function(){spd=spd===1?1.5:(spd===1.5?2:1);rEl.textContent=spd+'x';});
+  })();
+  /* ---- YouTube facade ---- */
+  document.querySelectorAll('.lite-yt').forEach(function(el){
+    function mount(){var id=el.getAttribute('data-id');var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.title='Vídeo';f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');f.allowFullscreen=true;f.loading='lazy';el.innerHTML='';el.appendChild(f);el.classList.add('played');}
+    el.addEventListener('click',mount);
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();mount();}});
+  });
+  /* ---- Galeria / slideshow ---- */
+  document.querySelectorAll('.gallery').forEach(function(g){
+    var slides=[].slice.call(g.querySelectorAll('.slide'));
+    var caps=['Ilustração 1 — anatomia e localização do pâncreas.','Ilustração 2 — exames de imagem usados no diagnóstico.','Ilustração 3 — quando encaminhar para o especialista.'];
+    var cap=g.querySelector('.cap'),gi=g.querySelector('.gi'),dw=g.querySelector('.dots'),i=0;
+    slides.forEach(function(_,n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Imagem '+(n+1));if(n===0)b.className='on';b.addEventListener('click',function(){go(n);});dw.appendChild(b);});
+    var dots=[].slice.call(dw.children);
+    function go(n){i=(n+slides.length)%slides.length;slides.forEach(function(s,k){s.classList.toggle('on',k===i);});dots.forEach(function(d,k){d.classList.toggle('on',k===i);});if(cap)cap.textContent=caps[i]||'';if(gi)gi.textContent=i+1;}
+    var pv=g.querySelector('.gprev'),nx=g.querySelector('.gnext');
+    pv&&pv.addEventListener('click',function(){go(i-1);});nx&&nx.addEventListener('click',function(){go(i+1);});
+  });
+
+  document.querySelectorAll(".tabbed").forEach(function(w){
+    var tabs=[].slice.call(w.querySelectorAll(".tab"));
+    var panels=tabs.map(function(t){return document.getElementById(t.getAttribute("aria-controls"));});
+    function sel(i){tabs.forEach(function(t,j){var on=j===i;t.classList.toggle("on",on);t.setAttribute("aria-selected",String(on));if(panels[j])panels[j].hidden=!on;});}
+    tabs.forEach(function(t,i){
+      t.addEventListener("click",function(){sel(i);});
+      t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length;sel(n);tabs[n].focus();}});
+    });
+  });
+})();
+</script>
+</body>
+</html>

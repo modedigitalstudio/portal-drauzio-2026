@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="279.102" height="279.528" viewBox="0 0 279.102 279.528">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Path_50" data-name="Path 50" d="M0,0H279.1V-279.528H0Z" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="circle" transform="translate(0 279.528)">
+    <g id="Group_51" data-name="Group 51" clip-path="url(#clip-path)">
+      <g id="Group_46" data-name="Group 46" transform="translate(157.392 -4.157)">
+        <path id="Path_45" data-name="Path 45" d="M0,0A136.719,136.719,0,0,0,118.423-126.668" fill="none" stroke="#f9bf00" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" stroke-dasharray="0 17.891"/>
+      </g>
+      <g id="Group_47" data-name="Group 47" transform="translate(274.951 -157.605)">
+        <path id="Path_46" data-name="Path 46" d="M0,0A136.684,136.684,0,0,0-126.461-118.634" fill="none" stroke="#f9bf00" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" stroke-dasharray="0 17.891"/>
+      </g>
+      <g id="Group_48" data-name="Group 48" transform="translate(121.71 -275.371)">
+        <path id="Path_47" data-name="Path 47" d="M0,0A136.719,136.719,0,0,0-118.423,126.668" fill="none" stroke="#f9bf00" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" stroke-dasharray="0 17.891"/>
+      </g>
+      <g id="Group_49" data-name="Group 49" transform="translate(4.151 -121.923)">
+        <path id="Path_48" data-name="Path 48" d="M0,0A136.684,136.684,0,0,0,126.461,118.634" fill="none" stroke="#f9bf00" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" stroke-dasharray="0 17.891"/>
+      </g>
+      <g id="Group_50" data-name="Group 50" transform="translate(276.102 -139.764)">
+        <path id="Path_49" data-name="Path 49" d="M0,0H0M-136.551-136.764h0M-273.1,0h0m136.551,136.764h0" fill="none" stroke="#f9bf00" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+    </g>
+  </g>
+</svg>

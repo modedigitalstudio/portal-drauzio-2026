@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="6" height="77.008" viewBox="0 0 6 77.008">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Path_92" data-name="Path 92" d="M0,0H6V-77.008H0Z" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="line" transform="translate(0 77.008)">
+    <g id="Group_98" data-name="Group 98" clip-path="url(#clip-path)">
+      <g id="Group_96" data-name="Group 96" transform="translate(3 -56.256)">
+        <path id="Path_90" data-name="Path 90" d="M0,0V44.38" fill="none" stroke="#f9bf00" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" stroke-dasharray="0 17.752"/>
+      </g>
+      <g id="Group_97" data-name="Group 97" transform="translate(3 -74.008)">
+        <path id="Path_91" data-name="Path 91" d="M0,0H0M0,71.008H0" fill="none" stroke="#f9bf00" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      </g>
+    </g>
+  </g>
+</svg>

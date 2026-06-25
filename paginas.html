@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de páginas — Portal Drauzio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+.px-top{display:flex;align-items:center;gap:16px;padding:18px clamp(16px,3vw,32px);border-bottom:1px solid var(--line)}
+.px-top img{height:19px;width:auto;display:block}
+[data-theme="dark"] .px-top img{filter:brightness(0) invert(1)}
+.px-top .b{display:inline-block;background:var(--ink-900);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.px-top button{margin-left:auto;background:none;border:1px solid var(--line);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--ink-600);font-size:15px}
+.px-top button:hover{border-color:var(--ink-900)}
+.px-wrap{max-width:1120px;margin:0 auto;padding:40px clamp(16px,4vw,32px) 100px}
+.px-intro h1{font-family:var(--heading);font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:8px}
+.px-intro p{color:var(--ink-600);font-size:15px;max-width:60ch;line-height:1.55}
+.px-sec{margin-top:42px}
+.px-sec h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-400);font-weight:700;margin-bottom:14px;border-top:1px solid var(--line);padding-top:14px}
+.px-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.px-card{display:block;border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;text-decoration:none;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s;overflow:hidden}
+.px-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--yellow);opacity:0;transition:opacity .15s}
+.px-card:hover{border-color:var(--ink-900);box-shadow:var(--shadow);transform:translateY(-2px)}
+.px-card:hover::before{opacity:1}
+.px-card h3{font-family:var(--heading);font-size:17px;font-weight:700;color:var(--ink-900);margin-bottom:6px;padding-right:18px}
+.px-card p{font-size:13px;color:var(--ink-600);line-height:1.45;margin-bottom:14px;min-height:37px}
+.px-card code{font-size:11.5px;color:var(--ink-400);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.px-card .ar{position:absolute;top:18px;right:16px;color:var(--ink-400);font-size:15px;transition:.15s}
+.px-card:hover .ar{color:var(--ink-900);transform:translateX(2px)}
+@media (max-width:560px){.px-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="px-top">
+  <img src="assets/logo-drauzio.svg" alt="Portal Drauzio">
+  <span class="b">Mapa de páginas</span>
+  <button id="pxTheme" type="button" aria-label="Alternar modo escuro">☾</button>
+</div>
+
+<div class="px-wrap">
+  <div class="px-intro">
+    <h1>Protótipo — todas as páginas</h1>
+    <p>Índice de navegação do mockup do Portal Drauzio 2026. Clique em qualquer card para abrir a página.</p>
+  </div>
+
+  <section class="px-sec">
+    <h2>Home</h2>
+    <div class="px-grid">
+      <a class="px-card" href="index.html">
+        <span class="ar">→</span>
+        <h3>Home</h3>
+        <p>Página inicial completa: hero, Últimas, Opinião, sliders, hubs, especial patrocinado, documentários, newsletter e mais.</p>
+        <code>index.html</code>
+      </a>
+    </div>
+  </section>
+
+  <section class="px-sec">
+    <h2>Páginas de matéria</h2>
+    <div class="px-grid">
+      <a class="px-card" href="single-post.html">
+        <span class="ar">→</span>
+        <h3>Matéria padrão</h3>
+        <p>Post completo: corpo editorial, embeds, galeria, sidebar e “leia também”.</p>
+        <code>single-post.html</code>
+      </a>
+      <a class="px-card" href="single-video.html">
+        <span class="ar">→</span>
+        <h3>Matéria / vídeo</h3>
+        <p>Página de conteúdo em vídeo (player + descrição).</p>
+        <code>single-video.html</code>
+      </a>
+      <a class="px-card" href="single-patrocinado.html">
+        <span class="ar">→</span>
+        <h3>Matéria patrocinada</h3>
+        <p>Template especial com hero azul dividido + sidebar do patrocinador.</p>
+        <code>single-patrocinado.html</code>
+      </a>
+      <a class="px-card" href="single-especial.html">
+        <span class="ar">→</span>
+        <h3>Matéria especial</h3>
+        <p>Template imersivo: capa full-bleed + cabeçalho centralizado, coluna única.</p>
+        <code>single-especial.html</code>
+      </a>
+    </div>
+  </section>
+
+  <section class="px-sec">
+    <h2>Listagens &amp; arquivos</h2>
+    <div class="px-grid">
+      <a class="px-card" href="category.html">
+        <span class="ar">→</span>
+        <h3>Categoria / editoria</h3>
+        <p>Listagem de uma editoria com destaque e grade de matérias.</p>
+        <code>category.html</code>
+      </a>
+      <a class="px-card" href="category-2.html">
+        <span class="ar">→</span>
+        <h3>Categoria — v2 (rio + últimas)</h3>
+        <p>Variação da editoria: destaques no topo + lista “rio” (foto ao lado) e coluna “As últimas”.</p>
+        <code>category-2.html</code>
+      </a>
+      <a class="px-card" href="author.html">
+        <span class="ar">→</span>
+        <h3>Autor / colunista</h3>
+        <p>Perfil do autor com bio e matérias assinadas.</p>
+        <code>author.html</code>
+      </a>
+      <a class="px-card" href="archive-guia.html">
+        <span class="ar">→</span>
+        <h3>Guias de Saúde (A–Z)</h3>
+        <p>Arquivo de doenças e sintomas com índice alfabético + busca.</p>
+        <code>archive-guia.html</code>
+      </a>
+      <a class="px-card" href="search.html">
+        <span class="ar">→</span>
+        <h3>Busca / resultados</h3>
+        <p>Página de resultados de pesquisa.</p>
+        <code>search.html</code>
+      </a>
+    </div>
+  </section>
+
+  <section class="px-sec">
+    <h2>Ferramentas</h2>
+    <div class="px-grid">
+      <a class="px-card" href="tool-imc.html">
+        <span class="ar">→</span>
+        <h3>Calculadora de IMC</h3>
+        <p>Ferramenta interativa de índice de massa corporal.</p>
+        <code>tool-imc.html</code>
+      </a>
+      <a class="px-card" href="tool-parando-de-fumar.html">
+        <span class="ar">→</span>
+        <h3>Pare de fumar!</h3>
+        <p>Programa passo a passo para largar o cigarro.</p>
+        <code>tool-parando-de-fumar.html</code>
+      </a>
+    </div>
+  </section>
+
+  <section class="px-sec">
+    <h2>Sistema &amp; documentação</h2>
+    <div class="px-grid">
+      <a class="px-card" href="styleguide/index.html">
+        <span class="ar">→</span>
+        <h3>Biblioteca de componentes</h3>
+        <p>Guia de estilo: tokens, cards, sliders, grids, destaques e mais.</p>
+        <code>styleguide/index.html</code>
+      </a>
+      <a class="px-card" href="404.html">
+        <span class="ar">→</span>
+        <h3>Erro 404</h3>
+        <p>Página de conteúdo não encontrado.</p>
+        <code>404.html</code>
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('pxTheme'),r=document.documentElement;
+  b.addEventListener('click',function(){
+    var n=r.getAttribute('data-theme')==='dark'?'light':'dark';
+    r.setAttribute('data-theme',n);b.textContent=n==='dark'?'☀':'☾';
+  });
+})();
+</script>
+</body>
+</html>

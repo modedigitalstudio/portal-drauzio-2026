@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="92.731" height="137.173" viewBox="0 0 92.731 137.173">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Path_3" data-name="Path 3" d="M0,0H92.731V-137.172H0Z" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="diferente-mao" transform="translate(0 137.173)">
+    <g id="Group_1" data-name="Group 1" transform="translate(34.659 -137.173)">
+      <path id="Path_1" data-name="Path 1" d="M0,0-34.659,18.83,10.613,92.379,24.735,44.148Z" fill="#f4c600"/>
+    </g>
+    <g id="Group_3" data-name="Group 3" clip-path="url(#clip-path)">
+      <g id="Group_2" data-name="Group 2" transform="translate(48.588)">
+        <path id="Path_2" data-name="Path 2" d="M0,0A15.03,15.03,0,0,0,13.725-16.231L11.884-38.238,37.737-40.4a6.989,6.989,0,0,0,6.381-7.546,6.987,6.987,0,0,0-5.876-6.314,6.985,6.985,0,0,0,4.745-7.2,6.988,6.988,0,0,0-7.546-6.381,6.988,6.988,0,0,0,6.381-7.546,6.988,6.988,0,0,0-7.546-6.381,6.988,6.988,0,0,0,6.381-7.546A6.989,6.989,0,0,0,33.11-95.7l-43.458,5,5.686,36.668Z" fill="#f4c600"/>
+      </g>
+    </g>
+    <g id="Group_4" data-name="Group 4" transform="translate(45.719 -16.26)">
+      <path id="Path_4" data-name="Path 4" d="M0,0,9.1-.761,9.181.18.079.942Z"/>
+    </g>
+    <g id="Group_5" data-name="Group 5" transform="translate(45.508 -18.771)">
+      <path id="Path_5" data-name="Path 5" d="M0,0,9.1-.761,9.181.18.079.941Z"/>
+    </g>
+    <g id="Group_6" data-name="Group 6" transform="translate(45.299 -21.282)">
+      <path id="Path_6" data-name="Path 6" d="M0,0,9.1-.761,9.181.18.079.942Z"/>
+    </g>
+    <g id="Group_8" data-name="Group 8" clip-path="url(#clip-path)">
+      <g id="Group_7" data-name="Group 7" transform="translate(47.679 -10.528)">
+        <path id="Path_7" data-name="Path 7" d="M0,0,7.161-.6l.73,8.723c.307-.2.6-.417.894-.64l-.761-9.1-8.1.674Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

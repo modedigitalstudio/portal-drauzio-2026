@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca de Componentes — Portal Drauzio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- mesma folha de estilo da home: a documentação reflete sempre o CSS de produção -->
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+/* ===== chrome da documentação (prefixo sg-, não conflita com o site) ===== */
+html{scroll-behavior:smooth}
+.sg-top{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:12px clamp(16px,3vw,32px)}
+.sg-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.sg-brand img{height:18px;width:auto;display:block}
+[data-theme="dark"] .sg-brand img{filter:brightness(0) invert(1)}
+.sg-brand .t{font-family:var(--heading);font-weight:700;font-size:15px;white-space:nowrap}
+.sg-brand .b{display:inline-block;background:var(--ink-900);color:var(--bg);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px}
+.sg-tools{margin-left:auto;display:flex;align-items:center;gap:14px}
+.sg-tools a{font-size:13px;font-weight:600;color:var(--ink-600);text-decoration:none}
+.sg-tools a:hover{color:var(--ink-900)}
+.sg-tools button{background:none;border:1px solid var(--line);border-radius:999px;width:34px;height:34px;cursor:pointer;color:var(--ink-700,var(--ink-600));font-size:15px}
+.sg-tools button:hover{border-color:var(--ink-900)}
+
+.sg-shell{display:grid;grid-template-columns:248px minmax(0,1fr);max-width:1340px;margin:0 auto}
+.sg-toc{position:sticky;top:59px;align-self:start;height:calc(100vh - 59px);overflow:auto;padding:26px 18px;border-right:1px solid var(--line)}
+.sg-toc h4{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-400);margin:20px 0 7px;font-family:var(--text)}
+.sg-toc h4:first-child{margin-top:0}
+.sg-toc a{display:block;font-size:13.5px;color:var(--ink-600);padding:5px 0;text-decoration:none;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+.sg-toc a:hover{color:var(--ink-900)}
+.sg-toc a.on{color:var(--ink-900);font-weight:600;border-left-color:var(--yellow)}
+
+.sg-main{padding:34px clamp(20px,4vw,52px) 120px;min-width:0}
+.sg-intro{margin-bottom:40px;max-width:72ch}
+.sg-intro h1{font-family:var(--heading);font-size:clamp(26px,3vw,34px);font-weight:700;margin-bottom:10px}
+.sg-intro p{color:var(--ink-600);font-size:15.5px;line-height:1.6}
+.sg-sec{padding:0;margin-bottom:60px;scroll-margin-top:74px}
+.sg-sec>h2{font-family:var(--heading);font-size:25px;font-weight:700;border-top:3px solid var(--ink-900);padding-top:14px;margin-bottom:6px}
+.sg-sec>.lede{color:var(--ink-600);font-size:14.5px;margin-bottom:26px;max-width:72ch}
+
+.sg-comp{margin-bottom:38px}
+.sg-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.sg-h h3{font-family:var(--heading);font-size:17px;font-weight:700}
+.sg-tag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--especial);background:var(--bg-soft);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+.sg-desc{font-size:13.5px;color:var(--ink-600);margin-bottom:13px;max-width:74ch;line-height:1.55}
+.sg-stage{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--bg);overflow:hidden}
+.sg-stage.soft{background:var(--bg-soft)}
+.sg-stage.flush{padding:0}
+.sg-stage.dark{background:var(--surface-dark)}
+.sg-stage .wrap{max-width:none;margin:0;padding:0}
+.sg-stage section{padding:0}
+.sg-note{font-size:12.5px;color:var(--ink-400);margin-top:10px;font-style:italic}
+
+/* swatches */
+.sg-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px}
+.sg-sw{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sg-sw .c{height:62px}
+.sg-sw .m{padding:8px 11px}
+.sg-sw .m b{display:block;font-size:13px}
+.sg-sw .m code{font-size:11.5px;color:var(--ink-400);font-family:ui-monospace,Menlo,monospace}
+/* type specimen */
+.sg-type .r{display:grid;grid-template-columns:130px 1fr;gap:20px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0}
+.sg-type .r:first-child{border-top:0}
+.sg-type .r .lbl{font-size:11.5px;color:var(--ink-400);font-family:ui-monospace,Menlo,monospace;line-height:1.5}
+/* grid helpers só para os exemplos */
+.sg-cols-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.sg-cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){
+  .sg-shell{grid-template-columns:1fr}
+  .sg-toc{display:none}
+  .sg-cols-2,.sg-cols-3{grid-template-columns:1fr}
+}
+
+/* ===== componentes da PÁGINA DE MATÉRIA (copiados do <style> de single-post.html;
+   os single-* são self-contained e não usam main.css — manter em sincronia se mudarem lá) ===== */
+.sg-stage{--fz:1}
+.ad-mpu{height:250px;background:var(--bg-soft);border:1px dashed var(--line);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-400)}
+.ad-mpu span:last-child{font-size:13px}
+.prose{max-width:none;margin-top:30px}
+.prose p{font-size:calc(18px*var(--fz));line-height:1.72;margin:0 0 24px}
+.prose>p:first-of-type{font-size:calc(19px*var(--fz))}
+.prose h2{font-size:calc(26px*var(--fz));font-weight:700;line-height:1.25;margin:42px 0 12px;scroll-margin-top:30px}
+.prose h3{font-size:calc(20px*var(--fz));font-weight:700;margin:28px 0 8px}.prose h4{font-size:calc(17px*var(--fz));font-weight:700;margin:22px 0 6px;color:var(--ink-900)}.prose ol li::marker{font-family:var(--heading);font-weight:700;color:var(--ink-900)}.prose ol.steps{counter-reset:step;list-style:none;padding-left:0;margin:6px 0 24px;display:flex;flex-direction:column;gap:12px}.prose ol.steps li{counter-increment:step;position:relative;padding:3px 0 3px 50px;margin:0;line-height:1.55;font-size:calc(17px*var(--fz))}.prose ol.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#1a1205;font-family:var(--heading);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}
+.prose a:not(.scta){border-bottom:2px solid var(--yellow)}
+.prose a:hover{background:var(--bg-soft)}.prose mark{background:rgba(249,191,0,.33);color:var(--ink-900);font-weight:700;padding:.2em .16em;border-radius:.25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.prose ul,.prose ol{margin:0 0 24px;padding-left:22px}
+.prose li{font-size:calc(18px*var(--fz));line-height:1.7;margin-bottom:9px}
+.prose strong{font-weight:700;color:var(--ink-900)}
+.prose figure{margin:34px 0}
+.prose figure .ph{aspect-ratio:16/9;display:block}
+.pullquote{margin:46px 0;padding:0}.pullquote::before{content:"";display:block;width:56px;height:6px;background:var(--ink-900);margin-bottom:22px}.pullquote blockquote{margin:0;font-family:var(--heading);font-weight:700;font-size:calc(31px*var(--fz,1));line-height:1.16;letter-spacing:-.01em;color:var(--ink-900)}.pullquote blockquote em{font-style:italic}.pullquote figcaption{margin-top:18px;font-family:var(--heading);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-600)}.pullquote figcaption em{font-style:italic;text-transform:none;letter-spacing:.02em;color:var(--ink-400)}.seealso{margin:38px 0;padding:22px 26px;background:var(--bg-soft);border-left:4px solid var(--yellow);border-radius:0 12px 12px 0}.seealso h3{font-family:var(--heading);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-600);margin:0 0 14px}.seealso ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}.seealso li{position:relative;padding-left:20px;font-size:calc(16px*var(--fz,1));line-height:1.45;color:var(--ink-900)}.seealso li::before{content:"›";position:absolute;left:0;top:-1px;color:var(--yellow);font-weight:700;font-size:18px}.seealso a{color:var(--ink-900);border-bottom:2px solid var(--yellow);font-weight:600}.seealso a:hover{border-color:var(--ink-900)}.seealso li b{font-weight:700}
+.infobox{background:var(--bg-soft);border-radius:var(--radius);padding:24px 28px;margin:36px 0;border-left:4px solid var(--yellow)}
+.infobox h3{font-family:var(--heading);font-size:calc(18px*var(--fz));font-weight:700;margin:0 0 10px}
+.infobox p{font-size:calc(16px*var(--fz));line-height:1.6;color:var(--ink-600);margin:0}
+.infobox ul{margin:10px 0 0;padding-left:20px}
+.infobox li{font-size:calc(16px*var(--fz));line-height:1.55;color:var(--ink-600);margin-bottom:6px}
+.tagrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}.tagrow .tlabel{font-family:var(--heading);font-weight:700;font-size:15px;color:var(--ink-900);margin-right:2px}
+.tagrow a{font-size:15px;font-weight:600;color:var(--ink-900);border-bottom:2px solid var(--yellow);padding-bottom:1px}.tagrow a:hover{border-color:var(--ink-900)}
+.tagrow a:hover{border-color:var(--ink-900);color:var(--ink-900)}
+.refs{margin:42px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.refs h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-600);margin:0 0 12px}
+.refs ol{padding-left:20px}
+.refs li{font-size:14px;line-height:1.55;color:var(--ink-600);margin-bottom:8px}
+.author-card{display:flex;gap:20px;align-items:flex-start;background:var(--bg-soft);border-radius:var(--radius);padding:24px 26px;margin:40px 0 0}
+.author-card .ava{width:80px;height:80px;border-radius:50%;flex:none;filter:grayscale(1);--ph-a:#9A9694;--ph-b:#4A4644}
+.author-card .ava::after,.author-card .ava::before{display:none}
+.author-card .name{font-family:var(--heading);font-weight:700;font-size:18px;margin-bottom:2px}
+.author-card .name a{border-bottom:2px solid var(--yellow)}
+.author-card .role{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-400);margin-bottom:10px}
+.author-card p{font-size:14.5px;line-height:1.6;color:var(--ink-600);margin:0}
+.aside-col{position:sticky;top:24px;display:flex;flex-direction:column;gap:30px}
+.aside-col .box{border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.aside-col .unit{height:600px;background:var(--bg-soft);border:1px dashed var(--line);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-400)}
+.aside-col .unit span:last-child{font-size:13px}
+.post-figure{margin:32px 0}
+.post-figure .ph{aspect-ratio:16/9;border-radius:12px}
+.post-figure figcaption{font-size:13px;color:var(--ink-400);line-height:1.45;margin-top:10px;border-left:3px solid var(--line);padding-left:12px}
+.post-figure .credit{display:block;font-style:italic;margin-top:3px;color:var(--ink-400)}
+.gallery{margin:32px 0}
+.gallery .slides{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg-soft)}
+.gallery .slide{position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none}
+.gallery .slide.on{opacity:1;pointer-events:auto}
+.gallery .slide .ph{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto;border-radius:0}
+.gallery .gnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gallery .gprev{left:12px}.gallery .gnext{right:12px}
+.gallery .gnav:hover{background:#fff}
+.gallery .gcount{position:absolute;top:12px;right:12px;z-index:3;background:rgba(0,0,0,.7);color:#fff;font-family:var(--heading);font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.gallery .cap{font-size:13px;color:var(--ink-400);margin-top:10px;min-height:1.3em}
+.gallery .dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.gallery .dots button{width:8px;height:8px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:.2s}
+.gallery .dots button.on{background:var(--yellow);width:22px;border-radius:4px}
+.tabbed{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);padding:0}.tabbed .tablist{display:flex;gap:4px;background:var(--bg-soft);padding:5px}.tabbed .tab{flex:1;border:0;background:none;cursor:pointer;font-family:var(--heading);font-weight:700;font-size:14px;color:var(--ink-600);padding:11px 8px;border-radius:10px;transition:.15s}.tabbed .tab:hover{color:var(--ink-900)}.tabbed .tab.on{background:var(--ink-900);color:var(--bg)}.tabbed .ranklist{list-style:none;margin:0;padding:0 18px 8px}.tabbed .ranklist li{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.tabbed .ranklist li:last-child{border:0;padding-bottom:4px}.tabbed .ranklist .n{font-family:var(--heading);font-weight:700;font-size:27px;line-height:1;color:var(--yellow);min-width:34px;text-align:center;font-variant-numeric:tabular-nums;margin-top:2px}.tabbed .ranklist .title-link{font-family:var(--heading);font-size:15.5px;font-weight:600;line-height:1.42;color:var(--ink-900)}.tabbed .ranklist .title-link:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="sg-top">
+  <div class="sg-brand">
+    <img src="../assets/logo-drauzio.svg" alt="Portal Drauzio">
+    <span class="b">Design System</span>
+  </div>
+  <div class="sg-tools">
+    <a href="../index.html">← Voltar para a home</a>
+    <button id="sgTheme" type="button" aria-label="Alternar modo escuro">☾</button>
+  </div>
+</div>
+
+<div class="sg-shell">
+  <nav class="sg-toc" aria-label="Índice de componentes">
+    <h4>Base</h4>
+    <a href="#fundamentos">Fundamentos</a>
+    <a href="#cards">Cards</a>
+    <h4>Layout</h4>
+    <a href="#sliders">Sliders</a>
+    <a href="#grids">Grids &amp; Hubs</a>
+    <a href="#destaques">Destaques</a>
+    <h4>Conteúdo</h4>
+    <a href="#listas">Listas</a>
+    <a href="#midia">Mídia &amp; Ferramentas</a>
+    <a href="#formularios">Formulários &amp; Busca</a>
+    <h4>Estrutura</h4>
+    <a href="#navegacao">Navegação</a>
+    <a href="#anuncios">Publicidade</a>
+    <h4>Página de matéria</h4>
+    <a href="#post-conteudo">Conteúdo do post</a>
+    <a href="#post-sidebar">Sidebar do post</a>
+  </nav>
+
+  <main class="sg-main">
+    <div class="sg-intro">
+      <h1>Biblioteca de Componentes</h1>
+      <p>Catálogo vivo dos blocos que montam a home do Portal Drauzio. Cada exemplo usa exatamente o mesmo <code>main.css</code> de produção — então o que você vê aqui é o que aparece no site. As imagens são marcadores (placeholders em gradiente) para focar na estrutura. Use o seletor de tema no topo para conferir o modo escuro.</p>
+    </div>
+
+    <!-- ============ FUNDAMENTOS ============ -->
+    <section class="sg-sec" id="fundamentos">
+      <h2>Fundamentos</h2>
+      <p class="lede">Tokens de marca: paleta monocromática + amarelo, tipografia Cabin/Inter, e os elementos de marca (barra amarela e cantos suaves).</p>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Cores</h3><span class="sg-tag">--tokens</span></div>
+        <p class="sg-desc">Paleta enxuta: preto/cinzas, branco e o amarelo da marca como único acento. O azul aparece só como acento de conteúdo patrocinado (trocável por patrocinador).</p>
+        <div class="sg-swatches">
+          <div class="sg-sw"><div class="c" style="background:#F9BF00"></div><div class="m"><b>Amarelo</b><code>--yellow #F9BF00</code></div></div>
+          <div class="sg-sw"><div class="c" style="background:#111111"></div><div class="m"><b>Tinta 900</b><code>--ink-900 #111</code></div></div>
+          <div class="sg-sw"><div class="c" style="background:#555555"></div><div class="m"><b>Tinta 600</b><code>--ink-600 #555</code></div></div>
+          <div class="sg-sw"><div class="c" style="background:#8A8A8A"></div><div class="m"><b>Tinta 400</b><code>--ink-400 #8A8A8A</code></div></div>
+          <div class="sg-sw"><div class="c" style="background:#E4E4E4"></div><div class="m"><b>Linha</b><code>--line #E4E4E4</code></div></div>
+          <div class="sg-sw"><div class="c" style="background:#F5F5F5;border-bottom:1px solid #E4E4E4"></div><div class="m"><b>Fundo suave</b><code>--bg-soft #F5F5F5</code></div></div>
+          <div class="sg-sw"><div class="c" style="background:#121212"></div><div class="m"><b>Superfície escura</b><code>--surface-dark</code></div></div>
+          <div class="sg-sw"><div class="c" style="background:#1d388b"></div><div class="m"><b>Patrocinado</b><code>--especial #1d388b</code></div></div>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Tipografia</h3><span class="sg-tag">Cabin / Inter</span></div>
+        <p class="sg-desc">Títulos em <b>Cabin</b>; textos e interface em <b>Inter</b>.</p>
+        <div class="sg-stage">
+          <div class="sg-type">
+            <div class="r"><span class="lbl">h1 · Cabin 700<br>clamp 28–38</span><h1 style="margin:0">Câncer de pâncreas: sinais que não se deve ignorar</h1></div>
+            <div class="r"><span class="lbl">h2 · Cabin 700<br>26</span><h2 style="margin:0;border:0;padding:0">Em alta no Portal</h2></div>
+            <div class="r"><span class="lbl">h3 · Cabin 700<br>18–21</span><h3 style="margin:0">Síndrome dos ovários policísticos</h3></div>
+            <div class="r"><span class="lbl">kicker<br>Inter 600 caps</span><span class="kicker">Ginecologia</span></div>
+            <div class="r"><span class="lbl">dek<br>Inter 16.5</span><p class="dek" style="margin:0">Linha de apoio que resume a matéria em uma ou duas frases, com tom calmo e claro.</p></div>
+            <div class="r"><span class="lbl">meta<br>Inter 13</span><p class="meta" style="margin:0">há 2 horas · 4 min de leitura</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Barra amarela &amp; cantos</h3><span class="sg-tag">.ph.bar</span></div>
+        <p class="sg-desc">A barra amarela de 4px sob as imagens editoriais é o elemento-assinatura do site. Imagens e cards usam cantos suaves (<code>--radius 12px</code>).</p>
+        <div class="sg-stage">
+          <div class="sg-cols-3">
+            <span class="ph bar" style="aspect-ratio:16/9;--ph-a:#9b4a63;--ph-b:#5e2237;display:block"></span>
+            <span class="ph" style="aspect-ratio:16/9;--ph-a:#4a5d7a;--ph-b:#243246;display:block"></span>
+            <span class="ph bar img" style="aspect-ratio:16/9;display:block;background:linear-gradient(135deg,#7a9a82,#3a5a42)"></span>
+          </div>
+          <p class="sg-note">Esquerda: com barra (.ph.bar). Centro: sem barra. Direita: barra + foto (.ph.img).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CARDS ============ -->
+    <section class="sg-sec" id="cards">
+      <h2>Cards</h2>
+      <p class="lede">As unidades editoriais. Sem caixas nem sombras: hairlines, fundo branco e a barra amarela. Hover sublinha o título em amarelo.</p>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Card destaque (lead)</h3><span class="sg-tag">.lead</span></div>
+        <div class="sg-stage" style="max-width:620px">
+          <article class="lead">
+            <a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#9b4a63;--ph-b:#5e2237"></a>
+            <span class="kicker">Câncer</span>
+            <h1><a class="title-link" href="#">Câncer de pâncreas: por que a doença quase sempre é descoberta tarde</a></h1>
+            <p class="dek">O tumor avança em silêncio por razões anatômicas, biológicas e clínicas.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Card de matéria completo</h3><span class="sg-tag">variante rica</span></div>
+        <p class="sg-desc">O máximo de metadados num só card: categoria, título, linha de apoio, autor com mini-foto, data, tempo de leitura, selo de revisão e tags. Útil para o destaque principal de uma editoria.</p>
+        <div class="sg-stage" style="max-width:640px">
+          <article class="feat" style="margin:0">
+            <a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#7a98ae;--ph-b:#3c5468"></a>
+            <a class="kicker" href="#" style="margin-top:14px">Saúde da Mulher</a>
+            <h3 style="font-size:24px;line-height:1.18;margin:6px 0 10px"><a class="title-link" href="#">Síndrome dos ovários policísticos agora é SOMP: o que muda com o novo nome</a></h3>
+            <p class="dek" style="font-size:16px">O que muda no diagnóstico e no acompanhamento da condição que afeta milhões de mulheres em idade reprodutiva.</p>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
+              <span class="ph img" style="width:38px;height:38px;border-radius:50%;flex:none;filter:grayscale(1);--ph-a:#9A9694;--ph-b:#4A4644"></span>
+              <span style="font-size:13.5px;line-height:1.45;color:var(--ink-400)"><b style="display:block;color:var(--ink-900);font-size:14px;font-weight:600">Mariana Varella</b>Publicado em 24 jun 2026 · 7 min de leitura</span>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-400);font-weight:600">Temas</span>
+              <a href="#" style="font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink-600)">Ginecologia</a>
+              <a href="#" style="font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink-600)">Hormônios</a>
+              <a href="#" style="font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink-600)">Fertilidade</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Card padrão (featured) &amp; linha compacta</h3><span class="sg-tag">.feat · .row</span></div>
+        <div class="sg-stage">
+          <div class="sg-cols-2">
+            <article class="feat">
+              <a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#4a5d7a;--ph-b:#243246"></a>
+              <span class="kicker">Atividade Física</span>
+              <h3><a class="title-link" href="#">Muito além da estética: por que a musculação é essencial para a saúde</a></h3>
+            </article>
+            <div class="rowlist" style="margin:0">
+              <article class="row">
+                <a class="ph" href="#" style="--ph-a:#c2a2b0;--ph-b:#7d5a68"></a>
+                <div><h4><a class="title-link" href="#">Gestação planejada: como preparar o corpo</a></h4><p class="meta">6 min</p></div>
+              </article>
+              <article class="row">
+                <a class="ph" href="#" style="--ph-a:#b39aa8;--ph-b:#6e505e"></a>
+                <div><h4><a class="title-link" href="#">Climatério: sintomas menos conhecidos</a></h4><p class="meta">5 min</p></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Card de guia</h3><span class="sg-tag">.guias .slide</span></div>
+        <p class="sg-desc">Formato de verbete (não-matéria): cartão com padding, título + descrição + “Guia completo →” à esquerda, foto quadrada à direita.</p>
+        <div class="sg-stage soft">
+          <a class="slide" href="#" style="flex-basis:auto;max-width:360px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:18px;border-radius:12px">
+            <span class="gbody"><h4>Dengue</h4><p class="meta" style="margin:4px 0 10px">Sintomas, fases de alerta e tratamento</p><span class="go">Guia completo →</span></span>
+            <span class="ph bar" style="width:88px;aspect-ratio:1;flex:none;--ph-a:#8a9a7a;--ph-b:#4a5a3a"></span>
+          </a>
+          <p class="sg-note">Encapsulado no slider <code>.guias</code>; aqui isolado para referência.</p>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Colunista (Opinião)</h3><span class="sg-tag">.opc.lead · .opc.mini-col</span></div>
+        <div class="sg-stage">
+          <article class="opc lead" style="margin-bottom:24px">
+            <span class="ph ava img" style="border-radius:12px;--ph-a:#9A9694;--ph-b:#4A4644"></span>
+            <div>
+              <span class="name"><a href="#">Drauzio Varella</a></span>
+              <span class="role">Médico oncologista e escritor</span>
+              <h4><a class="title-link" href="#">A longevidade que importa não se mede em anos, mas em anos com autonomia</a></h4>
+              <p class="opdek">Viver mais só faz sentido com lucidez, movimento e propósito.</p>
+            </div>
+          </article>
+          <article class="opc mini-col" style="max-width:280px">
+            <span class="ph ava img" style="--ph-a:#9A9694;--ph-b:#4A4644"></span>
+            <div>
+              <h4><a class="title-link" href="#">O SUS é o maior programa de equidade do país</a></h4>
+              <span class="name"><a href="#">Coluna · Saúde pública</a></span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Card de tema “Mais matérias” / Leia também</h3><span class="sg-tag">.related-grid</span></div>
+        <div class="sg-stage">
+          <div class="related" style="border:0;margin:0;padding:0">
+            <div class="related-grid">
+              <article>
+                <a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#8a7d6b;--ph-b:#4f4536"></a>
+                <a class="kicker" href="#">Saúde Íntima</a>
+                <h4><a class="title-link" href="#">Incontinência urinária: causas, tipos e quando procurar ajuda</a></h4>
+              </article>
+              <article>
+                <a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#6b7d8a;--ph-b:#36464f"></a>
+                <a class="kicker" href="#">Bem-estar</a>
+                <h4><a class="title-link" href="#">Exercícios de Kegel: como fortalecer o assoalho pélvico</a></h4>
+              </article>
+              <article>
+                <a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#c98ea6;--ph-b:#8a4d66"></a>
+                <a class="kicker" href="#">Urologia</a>
+                <h4><a class="title-link" href="#">Próstata aumentada: sintomas urinários que merecem atenção</a></h4>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDERS ============ -->
+    <section class="sg-sec" id="sliders">
+      <h2>Sliders</h2>
+      <p class="lede">Carrosséis horizontais com scroll-snap e botões circulares de seta. Funcionam por toque/trackpad e pelas setas (ative-as abaixo).</p>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Slider padrão</h3><span class="sg-tag">.slider-zone · .snav-btn · .slider</span></div>
+        <p class="sg-desc">Base de Especiais, vídeos e documentários. Cada item é um <code>.slide</code>.</p>
+        <div class="sg-stage flush" style="padding:22px 22px 22px 0">
+          <div class="slider-zone" style="margin-left:22px">
+            <button class="snav-btn prev" data-slide="-1" data-target="sgS1" aria-label="Anterior">←</button>
+            <button class="snav-btn next" data-slide="1" data-target="sgS1" aria-label="Próximo">→</button>
+            <div class="slider" id="sgS1">
+              <article class="slide"><a class="ph bar" href="#" style="aspect-ratio:16/10;display:block;--ph-a:#5e5237;--ph-b:#2e2818"></a><span class="kicker">Especial</span><h3><a class="title-link" href="#">Pare de fumar! O programa completo</a></h3></article>
+              <article class="slide"><a class="ph bar" href="#" style="aspect-ratio:16/10;display:block;--ph-a:#3a5a6e;--ph-b:#1b2f3c"></a><span class="kicker">Especial</span><h3><a class="title-link" href="#">Doenças raras: a jornada do diagnóstico</a></h3></article>
+              <article class="slide"><a class="ph bar" href="#" style="aspect-ratio:16/10;display:block;--ph-a:#7a4a6e;--ph-b:#41243c"></a><span class="kicker">Evento</span><h3><a class="title-link" href="#">Pulso: diagnóstico da saúde no Brasil</a></h3></article>
+              <article class="slide"><a class="ph bar" href="#" style="aspect-ratio:16/10;display:block;--ph-a:#4a6e5a;--ph-b:#243c2e"></a><span class="kicker">Série</span><h3><a class="title-link" href="#">Os novos limites da longevidade</a></h3></article>
+              <article class="slide"><a class="ph bar" href="#" style="aspect-ratio:16/10;display:block;--ph-a:#6e5a4a;--ph-b:#3c2e24"></a><span class="kicker">Entrevistas</span><h3><a class="title-link" href="#">Mari Entrevista: temporada 2026</a></h3></article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Web Stories</h3><span class="sg-tag">.stories</span></div>
+        <p class="sg-desc">Cards verticais 9:16 com selo de play; na home, abrem o player em tela cheia.</p>
+        <div class="sg-stage flush" style="padding:22px 0 22px 22px">
+          <div class="slider-zone stories">
+            <div class="slider" id="sgStories">
+              <article class="slide"><span class="stitle">Dengue</span><a class="ph" href="#" style="aspect-ratio:9/16;display:block;--ph-a:#8a9a7a;--ph-b:#3a4a2a"><span class="mini">▶</span></a><p>Os sinais de alarme que pedem atendimento imediato</p></article>
+              <article class="slide"><span class="stitle">Sono</span><a class="ph" href="#" style="aspect-ratio:9/16;display:block;--ph-a:#5a5a7a;--ph-b:#24243a"><span class="mini">▶</span></a><p>3 hábitos que sabotam sua noite</p></article>
+              <article class="slide"><span class="stitle">Hidratação</span><a class="ph" href="#" style="aspect-ratio:9/16;display:block;--ph-a:#5a7a8a;--ph-b:#243a44"><span class="mini">▶</span></a><p>Quanta água você precisa por dia?</p></article>
+              <article class="slide"><span class="stitle">Vacinas</span><a class="ph" href="#" style="aspect-ratio:9/16;display:block;--ph-a:#8a7a5a;--ph-b:#443a24"><span class="mini">▶</span></a><p>O que muda no calendário 2026</p></article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Slider expansível (documentários)</h3><span class="sg-tag">.xrow · .xc</span></div>
+        <p class="sg-desc">Padrão “Stripe”: o card ativo é largo (proporção de vídeo) e os demais viram faixas; o último fica oculto fora da tela. Aqui em estado estático — a interação completa está na home.</p>
+        <div class="sg-stage flush" style="padding:22px">
+          <div class="xrow" style="height:300px">
+            <button class="xc act" type="button"><span class="art" style="--ph-a:#9b8a6a;--ph-b:#4a3e24"></span><span class="veil"></span><span class="chip">Lançamento</span></button>
+            <button class="xc d1" type="button"><span class="art" style="--ph-a:#4a5a6e;--ph-b:#1e2a38"></span><span class="veil"></span></button>
+            <button class="xc d2" type="button"><span class="art" style="--ph-a:#5a6e4a;--ph-b:#2a381e"></span><span class="veil"></span></button>
+            <button class="xc d3" type="button"><span class="art" style="--ph-a:#6e5a4a;--ph-b:#382a1e"></span><span class="veil"></span></button>
+          </div>
+          <div class="xcap">
+            <div class="xinfo"><h3 class="xtitle">A Vida é Uma Maratona</h3><p class="xdesc">Um retrato íntimo do médico e corredor Drauzio Varella.</p></div>
+            <a class="xbtn" href="#"><span class="pi"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Assistir agora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GRIDS ============ -->
+    <section class="sg-sec" id="grids">
+      <h2>Grids &amp; Hubs</h2>
+      <p class="lede">Os arranjos de página. O padrão recorrente é “1 destaque + N apoios”.</p>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Hub de seção (1 destaque + 3)</h3><span class="sg-tag">.hub · .lead-card · .rowlist</span></div>
+        <div class="sg-stage">
+          <div class="hub" style="max-width:540px">
+            <div class="sec-head"><h2>Saúde da Mulher</h2><a class="all" href="#">Ver tudo →</a></div>
+            <article class="lead-card">
+              <a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#c98ea6;--ph-b:#7a3a55"></a>
+              <span class="kicker">Ginecologia</span>
+              <h3><a class="title-link" href="#">Síndrome dos ovários policísticos agora é SOMP: o que muda</a></h3>
+              <p class="meta">7 min de leitura</p>
+            </article>
+            <div class="rowlist">
+              <article class="row"><a class="ph" href="#" style="--ph-a:#d9b3c2;--ph-b:#9a6478"></a><div><h4><a class="title-link" href="#">É possível engravidar após um câncer de mama?</a></h4><p class="meta">6 min</p></div></article>
+              <article class="row"><a class="ph" href="#" style="--ph-a:#c2a2b0;--ph-b:#7d5a68"></a><div><h4><a class="title-link" href="#">Gestação planejada: como preparar o corpo</a></h4><p class="meta">8 min</p></div></article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Tri-coluna</h3><span class="sg-tag">.tri</span></div>
+        <p class="sg-desc">Três editorias lado a lado: rule + título, card de imagem e lista de chamadas.</p>
+        <div class="sg-stage">
+          <div class="tri">
+            <div class="col">
+              <div class="col-head"><h3>Bem-estar</h3></div>
+              <article><a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#9a8e7a;--ph-b:#5a4e3a"></a><span class="kicker">Sono</span><h4><a class="title-link" href="#">Sono profundo: os hábitos que funcionam</a></h4></article>
+              <ul><li><a class="title-link" href="#">Meditação reduz mesmo a ansiedade?</a></li><li><a class="title-link" href="#">Banho gelado: moda ou benefício real?</a></li></ul>
+              <a class="more" href="#">Mais Bem-estar →</a>
+            </div>
+            <div class="col">
+              <div class="col-head"><h3>Alimentação</h3></div>
+              <article><a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#7a9a82;--ph-b:#3a5a42"></a><span class="kicker">Nutrição</span><h4><a class="title-link" href="#">Proteína: quanto você precisa por dia</a></h4></article>
+              <ul><li><a class="title-link" href="#">Ultraprocessados: identifique no rótulo</a></li><li><a class="title-link" href="#">Jejum intermitente: para quem funciona</a></li></ul>
+              <a class="more" href="#">Mais Alimentação →</a>
+            </div>
+            <div class="col">
+              <div class="col-head"><h3>Exercícios</h3></div>
+              <article><a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#7a869a;--ph-b:#3a465a"></a><span class="kicker">Treino</span><h4><a class="title-link" href="#">Musculação é essencial para a saúde</a></h4></article>
+              <ul><li><a class="title-link" href="#">Alongar antes do treino: mito?</a></li><li><a class="title-link" href="#">10 mil passos: de onde veio o número?</a></li></ul>
+              <a class="more" href="#">Mais Exercícios →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DESTAQUES ============ -->
+    <section class="sg-sec" id="destaques">
+      <h2>Destaques</h2>
+      <p class="lede">Bandas de alto impacto: promos de projeto e o bloco de conteúdo patrocinado.</p>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Promo — amarela &amp; escura</h3><span class="sg-tag">.promo-y · .promo-d</span></div>
+        <p class="sg-desc">Componente reutilizável (texto à esquerda / pôster 16:9 à direita). Amarela para lançamentos; escura para séries.</p>
+        <div class="sg-stage flush">
+          <section class="promo promo-y" style="padding:34px">
+            <div class="wrap" style="display:grid;grid-template-columns:6fr 5fr;gap:40px;align-items:center">
+              <div>
+                <span class="kicker" style="margin-bottom:10px;display:inline-block">Lançamento · A Vida é Uma Maratona</span>
+                <h2>Os <strong>novos limites da longevidade</strong> na biografia de Drauzio Varella</h2>
+                <a class="btn" href="#" style="display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;font-family:var(--heading);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px;margin-top:18px">▶ Assista agora</a>
+              </div>
+              <div class="poster"><a class="ph" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#7a6a4a;--ph-b:#3a3224;box-shadow:10px 10px 0 rgba(0,0,0,.88)"></a></div>
+            </div>
+          </section>
+        </div>
+        <div class="sg-stage flush" style="margin-top:18px">
+          <section class="promo promo-d" style="padding:34px">
+            <div class="wrap" style="display:grid;grid-template-columns:6fr 5fr;gap:40px;align-items:center">
+              <div>
+                <span class="kicker" style="margin-bottom:10px;display:inline-block">Série · Temporada 2026</span>
+                <h2><strong>Mari Entrevista:</strong> conversas longas com quem pensa a saúde no Brasil</h2>
+                <a class="btn" href="#" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--heading);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px;margin-top:18px">▶ Veja os episódios</a>
+              </div>
+              <div class="poster"><a class="ph bar" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#46403f;--ph-b:#241f1f"></a></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Especial patrocinado (destaque + 4)</h3><span class="sg-tag">.spotlight</span></div>
+        <p class="sg-desc">Vitrine de conteúdo de cliente: tag “Especial” + “Oferecido por [marca]”, uma matéria em destaque e 4 do tema abaixo.</p>
+        <div class="sg-stage">
+          <section class="spotlight" aria-label="Conteúdo especial" style="padding:0">
+            <div class="spot-head">
+              <span class="spot-tag">Especial</span>
+              <span class="spot-by">Oferecido por <b style="color:var(--ink-600)">MARCA</b></span>
+            </div>
+            <a class="spot-lead" href="#">
+              <span class="ph bar" style="aspect-ratio:16/9;display:block;--ph-a:#7a98ae;--ph-b:#3c5468"></span>
+              <div class="spot-txt">
+                <span class="kicker">Saúde Íntima</span>
+                <h3>Incontinência urinária em homens: por que muitos ignoram os sintomas?</h3>
+                <span class="dek">Mais comum do que se imagina, ainda é cercada de tabu.</span>
+                <span class="spot-author">Por Mariana Varella</span>
+              </div>
+            </a>
+            <div class="spot-more">
+              <a class="spot-item" href="#"><div class="spot-it-txt"><span class="kicker">Bem-estar</span><h4>Exercícios de Kegel: fortaleça o assoalho pélvico</h4></div><span class="ph" style="--ph-a:#9a8e7a;--ph-b:#5a4e3a"></span></a>
+              <a class="spot-item" href="#"><div class="spot-it-txt"><span class="kicker">Urologia</span><h4>Próstata aumentada: sintomas urinários</h4></div><span class="ph" style="--ph-a:#7a98ae;--ph-b:#3c5468"></span></a>
+              <a class="spot-item" href="#"><div class="spot-it-txt"><span class="kicker">Longevidade</span><h4>Como a incontinência afeta o sono</h4></div><span class="ph" style="--ph-a:#7aa89a;--ph-b:#3a685a"></span></a>
+              <a class="spot-item" href="#"><div class="spot-it-txt"><span class="kicker">Saúde Íntima</span><h4>Bexiga hiperativa: o que é e como tratar</h4></div><span class="ph" style="--ph-a:#c298aa;--ph-b:#82586a"></span></a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Especial — painel patrocinado</h3><span class="sg-tag">.epanel</span></div>
+        <p class="sg-desc">Foto grande + painel na cor do patrocinador (<code>--ep-accent</code>, padrão azul TENA) + 2 matérias menores ao lado.</p>
+        <div class="sg-stage">
+          <section class="epanel" style="padding:0">
+            <div class="ep-head"><span class="ep-tag">Especial</span><span class="ep-by">Oferecido por <b style="color:var(--ink-600)">MARCA</b></span></div>
+            <div class="ep-grid">
+              <div class="ep-main">
+                <span class="ph ep-photo" style="--ph-a:#7a98ae;--ph-b:#3c5468"></span>
+                <a class="ep-feat" href="#"><span class="kicker">Saúde Íntima</span><h3>Incontinência urinária em homens: por que muitos ignoram os sintomas?</h3><span class="dek">Mais comum do que se imagina, ainda é cercada de tabu.</span><span class="ep-date">24 de junho de 2026</span></a>
+              </div>
+              <div class="ep-side">
+                <a class="ep-mini" href="#"><span class="ph" style="--ph-a:#9a8e7a;--ph-b:#5a4e3a"></span><h4>Exercícios de Kegel: fortaleça o assoalho pélvico</h4><span class="ep-date">18 jun 2026</span></a>
+                <a class="ep-mini" href="#"><span class="ph" style="--ph-a:#c298aa;--ph-b:#82586a"></span><h4>Bexiga hiperativa: o que é e como tratar</h4><span class="ep-date">12 jun 2026</span></a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Especial — reportagem (1 + 4 + ferramentas)</h3><span class="sg-tag">.ekeep</span></div>
+        <p class="sg-desc">Matéria principal à esquerda; 4 matérias em 2×2 + 2 ferramentas à direita (ref. Wired “TheKeep”).</p>
+        <div class="sg-stage">
+          <section class="ekeep" style="padding:0">
+            <div class="ek-head"><span class="ek-tag">Especial</span><a class="all" href="#">Ver todos →</a></div>
+            <div class="ek-grid">
+              <a class="ek-lead" href="#"><span class="ph bar" style="--ph-a:#7a6a4a;--ph-b:#3a3224"></span><span class="kicker">Longevidade · Reportagem</span><h2>Os novos limites da longevidade: o que a ciência já sabe</h2><span class="dek">De zonas azuis a novos marcadores, um panorama do que está ao nosso alcance.</span><span class="ek-date">15 de maio de 2026</span></a>
+              <div class="ek-right">
+                <div class="ek-cards">
+                  <a class="ek-card" href="#"><span class="ph bar" style="--ph-a:#9a8e7a;--ph-b:#5a4e3a"></span><span class="kicker">Bem-estar · Sono</span><h4>3 hábitos que sabotam sua noite</h4><span class="ek-date">10 mai</span></a>
+                  <a class="ek-card" href="#"><span class="ph bar" style="--ph-a:#7a9a82;--ph-b:#3a5a42"></span><span class="kicker">Alimentação · Nutrição</span><h4>Proteína: quanto você precisa por dia</h4><span class="ek-date">06 mai</span></a>
+                  <a class="ek-card" href="#"><span class="ph bar" style="--ph-a:#7a869a;--ph-b:#3a465a"></span><span class="kicker">Exercícios · Força</span><h4>Musculação depois dos 60: por onde começar</h4><span class="ek-date">02 mai</span></a>
+                  <a class="ek-card" href="#"><span class="ph bar" style="--ph-a:#8d86b3;--ph-b:#46406e"></span><span class="kicker">Longevidade · Memória</span><h4>Memória: quando o esquecimento merece atenção</h4><span class="ek-date">28 abr</span></a>
+                </div>
+                <div class="ek-tools">
+                  <a class="ek-tool" href="#"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="16" x2="14" y2="16"/></svg></span><div><h5>Calculadora de IMC</h5><p>Calcule seu índice de massa corporal</p></div></a>
+                  <a class="ek-tool" href="#"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg></span><div><h5>Pare de fumar!</h5><p>Programa passo a passo para largar o cigarro</p></div></a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LISTAS ============ -->
+    <section class="sg-sec" id="listas">
+      <h2>Listas</h2>
+      <p class="lede">Blocos ranqueados e cronológicos.</p>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Em alta &amp; Mais lidas</h3><span class="sg-tag">.trend · .box</span></div>
+        <div class="sg-stage">
+          <div class="sg-cols-2">
+            <aside class="trend">
+              <h2>Em alta</h2>
+              <ol>
+                <li><span class="kicker">Oncologia</span><a class="title-link" href="#">Câncer de pâncreas: descoberta tarde</a></li>
+                <li><span class="kicker">Exercícios</span><a class="title-link" href="#">Musculação é essencial para a saúde</a></li>
+                <li><span class="kicker">Alimentação</span><a class="title-link" href="#">Como se alimentar em caso de diarreia</a></li>
+              </ol>
+            </aside>
+            <div class="box">
+              <h3>Mais lidas da semana</h3>
+              <ol>
+                <li><span class="n">1</span><a class="title-link" href="#">Por que tenho vontade de fazer xixi toda hora?</a></li>
+                <li><span class="n">2</span><a class="title-link" href="#">Climatério: sintomas menos conhecidos</a></li>
+                <li><span class="n">3</span><a class="title-link" href="#">Como se alimentar em caso de diarreia</a></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Últimas + “Carregar mais”</h3><span class="sg-tag">.ult-list · .loadmore</span></div>
+        <div class="sg-stage" style="max-width:640px">
+          <div class="ult-list">
+            <article class="row"><a class="ph" href="#" style="--ph-a:#a8b8b2;--ph-b:#687872"></a><div><span class="kicker">Medicamentos</span><h4><a class="title-link" href="#">Xaropes para tosse têm eficácia limitada</a></h4><p class="meta">há 40 min · 24 de junho de 2026, 13h45</p></div></article>
+            <article class="row"><a class="ph" href="#" style="--ph-a:#b2a89a;--ph-b:#72685a"></a><div><span class="kicker">Saúde da Criança</span><h4><a class="title-link" href="#">Anvisa libera tirzepatida para crianças</a></h4><p class="meta">há 1 hora · 24 de junho de 2026, 13h20</p></div></article>
+          </div>
+          <button class="loadmore" type="button">Carregar mais notícias</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MÍDIA ============ -->
+    <section class="sg-sec" id="midia">
+      <h2>Mídia &amp; Ferramentas</h2>
+      <p class="lede">Vídeo, podcast e os ladrilhos de ferramentas com ilustrações.</p>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Vídeo em destaque &amp; episódio de podcast</h3><span class="sg-tag">.vid-lead · .epi</span></div>
+        <div class="sg-stage dark">
+          <div class="sg-cols-2">
+            <div class="vid-lead">
+              <a class="ph" href="#" style="aspect-ratio:16/9;display:block;--ph-a:#3a3434;--ph-b:#191515"><span class="play"><span>▶</span></span><span class="dur">12:48</span></a>
+              <span class="kicker">Trocando Ideia</span>
+              <h3><a class="title-link" href="#">Os novos limites da longevidade</a></h3>
+              <p class="meta">Dr. Drauzio Varella · 248 mil visualizações</p>
+            </div>
+            <article class="epi" style="align-self:start"><span class="ph" style="width:128px;aspect-ratio:16/9;flex:none;--ph-a:#7a5a6a;--ph-b:#3a242e"><span class="mini">▶</span></span><div><h4>#212 — Saúde íntima: o que ninguém pergunta</h4><p class="meta">42 min</p></div></article>
+          </div>
+        </div>
+      </div>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Ladrilho de ferramenta</h3><span class="sg-tag">.ferr a</span></div>
+        <p class="sg-desc">Ilustração flat (contorno + 1 acento amarelo) sobre placa pastel.</p>
+        <div class="sg-stage">
+          <div class="ferr" style="grid-template-columns:repeat(3,1fr)">
+						<a href="#"
+							><h4>Pare de fumar!</h4>
+							<span
+								class="tile"
+								style="background: #e8f2ec">
+								<svg
+									viewBox="0 0 120 76"
+									aria-hidden="true"
+									focusable="false">
+									<ellipse
+										cx="60"
+										cy="65"
+										rx="36"
+										ry="5"
+										fill="#CDE3D6" />
+									<g
+										stroke="#2B2825"
+										stroke-width="2.5"
+										stroke-linecap="round"
+										stroke-linejoin="round">
+										<g transform="rotate(-8 38 48)">
+											<rect
+												x="16"
+												y="42"
+												width="13"
+												height="11"
+												rx="2.5"
+												fill="#F9BF00" />
+											<rect
+												x="29"
+												y="42"
+												width="25"
+												height="11"
+												rx="2.5"
+												fill="#fff" />
+										</g>
+										<g transform="rotate(14 76 44)">
+											<rect
+												x="63"
+												y="38"
+												width="26"
+												height="11"
+												rx="2.5"
+												fill="#fff" />
+											<line
+												x1="85"
+												y1="38"
+												x2="85"
+												y2="49" />
+										</g>
+										<path
+											d="M93 28 C89 23 95 19 91 14 C88 10 92 7 90 4"
+											fill="none"
+											opacity=".5" />
+										<path
+											d="M55 36 L52 41 M60 33 L60 39 M65 35 L67 40"
+											stroke="#F9BF00"
+											fill="none" />
+									</g>
+									<circle
+										cx="56"
+										cy="58"
+										r="1.8"
+										fill="#2B2825" />
+									<circle
+										cx="62"
+										cy="61"
+										r="1.4"
+										fill="#2B2825" /></svg
+							></span>
+							<p>Programa passo a passo para largar o cigarro</p></a
+						>
+						<a href="#"
+							><h4>Calculadora de IMC</h4>
+							<span
+								class="tile"
+								style="background: #e8eaf5">
+								<svg
+									viewBox="0 0 120 76"
+									aria-hidden="true"
+									focusable="false">
+									<ellipse
+										cx="60"
+										cy="65"
+										rx="36"
+										ry="5"
+										fill="#D2D6EC" />
+									<g
+										stroke="#2B2825"
+										stroke-width="2.5"
+										stroke-linecap="round"
+										stroke-linejoin="round">
+										<rect
+											x="32"
+											y="12"
+											width="56"
+											height="50"
+											rx="9"
+											fill="#fff" />
+										<path
+											d="M46 27 A14 14 0 0 1 74 27 Z"
+											fill="#D2D6EC" />
+										<path
+											d="M51 19.5 L53 22.2 M60 17 L60 20.4 M69 19.5 L67 22.2"
+											fill="none" />
+										<line
+											x1="60"
+											y1="27"
+											x2="66.5"
+											y2="20.5"
+											stroke="#F9BF00"
+											stroke-width="3" />
+										<circle
+											cx="60"
+											cy="27"
+											r="2.4"
+											fill="#2B2825"
+											stroke="none" />
+										<rect
+											x="41"
+											y="36"
+											width="11"
+											height="19"
+											rx="5.5"
+											fill="#D2D6EC"
+											transform="rotate(-6 46.5 45.5)" />
+										<rect
+											x="68"
+											y="36"
+											width="11"
+											height="19"
+											rx="5.5"
+											fill="#D2D6EC"
+											transform="rotate(6 73.5 45.5)" />
+									</g></svg
+							></span>
+							<p>Calcule seu índice de massa corporal</p></a
+						>
+						<a href="#"
+							><h4>Teste: uso de álcool</h4>
+							<span
+								class="tile"
+								style="background: #f8e9e3">
+								<svg
+									viewBox="0 0 120 76"
+									aria-hidden="true"
+									focusable="false">
+									<ellipse
+										cx="60"
+										cy="65"
+										rx="36"
+										ry="5"
+										fill="#EFD6CB" />
+									<g
+										stroke="#2B2825"
+										stroke-width="2.5"
+										stroke-linecap="round"
+										stroke-linejoin="round">
+										<rect
+											x="27"
+											y="15"
+											width="35"
+											height="45"
+											rx="3"
+											fill="#fff" />
+										<rect
+											x="38"
+											y="10"
+											width="13"
+											height="9"
+											rx="3"
+											fill="#F9BF00" />
+										<rect
+											x="33"
+											y="25"
+											width="6.5"
+											height="6.5"
+											fill="#F9BF00" />
+										<path
+											d="M34.8 28.2 L36.4 29.8 L39.4 26"
+											fill="none" />
+										<line
+											x1="44"
+											y1="28.2"
+											x2="56"
+											y2="28.2" />
+										<rect
+											x="33"
+											y="37"
+											width="6.5"
+											height="6.5"
+											fill="#fff" />
+										<line
+											x1="44"
+											y1="40.2"
+											x2="56"
+											y2="40.2" />
+										<rect
+											x="33"
+											y="49"
+											width="6.5"
+											height="6.5"
+											fill="#fff" />
+										<line
+											x1="44"
+											y1="52.2"
+											x2="56"
+											y2="52.2" />
+										<path
+											d="M66 17 H94 C94 32 88.5 38.5 80 38.5 C71.5 38.5 66 32 66 17 Z"
+											fill="#fff" />
+										<path
+											d="M68.3 25 C69.3 33.5 73.5 36 80 36 C86.5 36 90.7 33.5 91.7 25 Z"
+											fill="#EFD6CB"
+											stroke="none" />
+										<line
+											x1="80"
+											y1="38.5"
+											x2="80"
+											y2="55" />
+										<path
+											d="M71 58 H89"
+											fill="none" />
+										<circle
+											cx="76.5"
+											cy="30"
+											r="1.7"
+											fill="#fff"
+											stroke="none" />
+										<circle
+											cx="84"
+											cy="32"
+											r="1.3"
+											fill="#fff"
+											stroke="none" />
+									</g></svg
+							></span>
+							<p>Avalie sua relação com a bebida</p></a
+						>
+						<a href="#"
+							><h4>Calendário de vacinação</h4>
+							<span
+								class="tile"
+								style="background: #faf3df">
+								<svg
+									viewBox="0 0 120 76"
+									aria-hidden="true"
+									focusable="false">
+									<ellipse
+										cx="60"
+										cy="65"
+										rx="36"
+										ry="5"
+										fill="#F0E4BE" />
+									<g
+										stroke="#2B2825"
+										stroke-width="2.5"
+										stroke-linecap="round"
+										stroke-linejoin="round">
+										<rect
+											x="22"
+											y="17"
+											width="46"
+											height="41"
+											rx="4"
+											fill="#fff" />
+										<line
+											x1="22"
+											y1="27"
+											x2="68"
+											y2="27" />
+										<line
+											x1="32"
+											y1="12"
+											x2="32"
+											y2="21" />
+										<line
+											x1="58"
+											y1="12"
+											x2="58"
+											y2="21" />
+										<g
+											fill="#2B2825"
+											stroke="none">
+											<circle
+												cx="31"
+												cy="35"
+												r="2" />
+											<circle
+												cx="41"
+												cy="35"
+												r="2" />
+											<circle
+												cx="51"
+												cy="35"
+												r="2" />
+											<circle
+												cx="61"
+												cy="35"
+												r="2" />
+											<circle
+												cx="31"
+												cy="44"
+												r="2" />
+											<circle
+												cx="41"
+												cy="44"
+												r="2" />
+											<circle
+												cx="51"
+												cy="44"
+												r="2" />
+											<circle
+												cx="31"
+												cy="52"
+												r="2" />
+											<circle
+												cx="41"
+												cy="52"
+												r="2" />
+										</g>
+										<circle
+											cx="51"
+											cy="44"
+											r="5.5"
+											fill="none"
+											stroke="#F9BF00" />
+										<g transform="rotate(-30 82 46)">
+											<rect
+												x="70"
+												y="41.5"
+												width="24"
+												height="9"
+												rx="2"
+												fill="#fff" />
+											<rect
+												x="72.5"
+												y="44"
+												width="10"
+												height="4"
+												fill="#F9BF00"
+												stroke="none" />
+											<line
+												x1="70"
+												y1="40"
+												x2="70"
+												y2="52" />
+											<line
+												x1="70"
+												y1="46"
+												x2="63"
+												y2="46" />
+											<line
+												x1="63"
+												y1="42.5"
+												x2="63"
+												y2="49.5" />
+											<line
+												x1="94"
+												y1="46"
+												x2="101"
+												y2="46" />
+										</g>
+									</g></svg
+							></span>
+							<p>As vacinas indicadas para cada idade</p></a
+						>
+						<a href="#"
+							><h4>Calculadora gestacional</h4>
+							<span
+								class="tile"
+								style="background: #fae9f0">
+								<svg
+									viewBox="0 0 120 76"
+									aria-hidden="true"
+									focusable="false">
+									<ellipse
+										cx="60"
+										cy="65"
+										rx="36"
+										ry="5"
+										fill="#F2D3E1" />
+									<g
+										stroke="#2B2825"
+										stroke-width="2.5"
+										stroke-linecap="round"
+										stroke-linejoin="round">
+										<circle
+											cx="46"
+											cy="16"
+											r="4.5"
+											fill="#F2D3E1" />
+										<circle
+											cx="55"
+											cy="19"
+											r="7.5"
+											fill="#fff" />
+										<path
+											d="M49 26 C49 34 48 38 48 44 L48 60 L60 60 L60 53 C69 50 74 43 70.5 35.5 C68 30.2 62.5 27.6 57 26.5 C54 26.2 49 26 49 26 Z"
+											fill="#fff" />
+										<path
+											d="M53 34 C57 39 62 41 66 41"
+											fill="none" />
+										<path
+											d="M64 48.6 C61.4 46.4 59.6 44.9 59.6 43 C59.6 41 62.4 39.9 64 42.2 C65.6 39.9 68.4 41 68.4 43 C68.4 44.9 66.6 46.4 64 48.6 Z"
+											fill="#F9BF00"
+											stroke-width="2" />
+									</g></svg
+							></span>
+							<p>Idade gestacional e data provável do parto</p></a
+						>
+						<a href="#"
+							><h4>Guia de exames</h4>
+							<span
+								class="tile"
+								style="background: #e4f1f3">
+								<svg
+									viewBox="0 0 120 76"
+									aria-hidden="true"
+									focusable="false">
+									<ellipse
+										cx="60"
+										cy="65"
+										rx="36"
+										ry="5"
+										fill="#CCE4E8" />
+									<g
+										stroke="#2B2825"
+										stroke-width="2.5"
+										stroke-linecap="round"
+										stroke-linejoin="round">
+										<path
+											d="M38.5 14 V42 a5.5 5.5 0 0 0 11 0 V14"
+											fill="#fff" />
+										<path
+											d="M40 32 V42 a4 4 0 0 0 8 0 V32 Z"
+											fill="#CCE4E8"
+											stroke="none" />
+										<line
+											x1="37.5"
+											y1="14"
+											x2="50.5"
+											y2="14" />
+										<path
+											d="M54.5 14 V42 a5.5 5.5 0 0 0 11 0 V14"
+											fill="#fff" />
+										<path
+											d="M56 24 V42 a4 4 0 0 0 8 0 V24 Z"
+											fill="#F9BF00"
+											stroke="none" />
+										<circle
+											cx="60"
+											cy="30"
+											r="1.6"
+											fill="#fff"
+											stroke="none" />
+										<circle
+											cx="58.5"
+											cy="37"
+											r="1.2"
+											fill="#fff"
+											stroke="none" />
+										<line
+											x1="53.5"
+											y1="14"
+											x2="66.5"
+											y2="14" />
+										<path
+											d="M70.5 14 V42 a5.5 5.5 0 0 0 11 0 V14"
+											fill="#fff" />
+										<path
+											d="M72 35 V42 a4 4 0 0 0 8 0 V35 Z"
+											fill="#CCE4E8"
+											stroke="none" />
+										<line
+											x1="69.5"
+											y1="14"
+											x2="82.5"
+											y2="14" />
+										<rect
+											x="28"
+											y="46"
+											width="64"
+											height="8"
+											rx="2.5"
+											fill="#fff" />
+										<line
+											x1="34"
+											y1="54"
+											x2="34"
+											y2="61" />
+										<line
+											x1="86"
+											y1="54"
+											x2="86"
+											y2="61" />
+									</g></svg
+							></span>
+							<p>Entenda para que serve cada exame</p></a
+						>
+					</div>
+          <p class="sg-note">Ilustrações flat reais: contorno #2B2825, fundo branco e um acento amarelo por peça, sobre placa pastel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMULÁRIOS ============ -->
+    <section class="sg-sec" id="formularios">
+      <h2>Formulários &amp; Busca</h2>
+      <p class="lede">Newsletter, painel de busca e busca com autocomplete.</p>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Newsletter</h3><span class="sg-tag">.news · .npanel</span></div>
+        <div class="sg-stage flush">
+          <section class="news" style="padding:40px">
+            <div class="wrap" style="display:grid;grid-template-columns:6fr 5fr;gap:48px;align-items:center">
+              <div>
+                <span class="nkicker">Newsletter do Portal</span>
+                <h2>A saúde explicada com calma, ciência e clareza.</h2>
+                <p class="nbenefits"><span>Curadoria semanal</span><span>Revisão médica</span><span>Sem spam</span></p>
+              </div>
+              <div class="npanel">
+                <h3>Receba de graça, toda quinta</h3>
+                <form onsubmit="return false"><input type="email" placeholder="Seu melhor e-mail"><button type="submit">Assinar grátis</button></form>
+                <p class="legal">Cancele quando quiser.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Newsletter — card compacto (alternativa)</h3><span class="sg-tag">variante</span></div>
+        <p class="sg-desc">Versão enxuta para sidebar ou meio de matéria — sem a faixa amarela inteira: borda, ícone em círculo amarelo e campos empilhados.</p>
+        <div class="sg-stage soft">
+          <aside style="max-width:340px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center">
+            <span style="width:48px;height:48px;border-radius:50%;background:var(--yellow);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </span>
+            <h3 style="font-family:var(--heading);font-size:19px;font-weight:700;margin-bottom:8px">Receba a curadoria do Portal</h3>
+            <p style="font-size:13.5px;color:var(--ink-600);line-height:1.5;margin-bottom:16px">Fato, mito e o que importa para a sua saúde — toda quinta, no seu e-mail.</p>
+            <form onsubmit="return false" style="display:flex;flex-direction:column;gap:9px">
+              <input type="email" placeholder="Seu melhor e-mail" style="border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--text);font-size:14.5px;background:var(--bg);color:var(--ink-900)">
+              <button type="submit" style="background:#000;color:var(--yellow);border:0;border-radius:10px;padding:13px;font-family:var(--heading);font-weight:700;font-size:14px;cursor:pointer">Assinar grátis</button>
+            </form>
+            <p style="font-size:11.5px;color:var(--ink-400);margin-top:10px">Sem spam. Cancele quando quiser.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Busca com chips</h3><span class="sg-tag">.spanel · .schips</span></div>
+        <div class="sg-stage soft">
+          <form class="srow" onsubmit="return false" style="max-width:none">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+            <input type="search" placeholder="Busque por sintoma, doença ou tratamento…" aria-label="Buscar">
+          </form>
+          <div class="schips"><span>Mais buscados:</span><a href="#">Dengue</a><a href="#">Ansiedade</a><a href="#">Calculadora de IMC</a><a href="#">Menopausa</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NAVEGAÇÃO ============ -->
+    <section class="sg-sec" id="navegacao">
+      <h2>Navegação</h2>
+      <p class="lede">Cabeçalho, trilha, faixa de confiança e rodapé.</p>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Faixa de confiança &amp; trilha</h3><span class="sg-tag">.trust · .crumb</span></div>
+        <div class="sg-stage flush">
+          <div class="trust" style="margin:0"><div class="wrap"><span class="badge">✓</span><span><b>Todo conteúdo do Portal é revisado por jornalistas e especialistas.</b> Conheça nossa política editorial.</span><a href="#">Nossos jornalistas →</a></div></div>
+        </div>
+        <div class="sg-stage" style="margin-top:16px">
+          <nav class="crumb" aria-label="Trilha"><a href="#">Início</a><span class="sep">›</span><a href="#">Oncologia</a><span class="sep">›</span><span>Câncer de pâncreas</span></nav>
+        </div>
+      </div>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Byline + compartilhamento</h3><span class="sg-tag">.byline · .share</span></div>
+        <div class="sg-stage">
+          <div class="byline" style="margin:0">
+            <span class="who"><b>Por <a href="#">Mariana Varella</a></b><span class="sep">·</span>Publicado em 24 de junho de 2026, 13h00</span>
+            <span class="bspace"></span>
+            <div class="share">
+              <a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+              <a href="#" aria-label="Copiar link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANÚNCIOS ============ -->
+    <section class="sg-sec" id="anuncios">
+      <h2>Publicidade</h2>
+      <p class="lede">Slots de anúncio rotulados, com placeholder de dimensão.</p>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Leaderboard &amp; retângulo</h3><span class="sg-tag">.adslot · .ad-mpu</span></div>
+        <div class="sg-stage soft">
+          <div class="adslot" style="padding:0;margin-bottom:20px"><div class="wrap"><div class="unit" style="max-width:none">→ <span class="adlabel">Publicidade</span><span style="font-size:13px">970 × 250</span></div></div></div>
+          <div class="ad-mpu" style="margin:0 auto"><span class="adlabel">Publicidade</span><span>300 × 250</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTEÚDO DO POST ============ -->
+    <section class="sg-sec" id="post-conteudo">
+      <h2>Conteúdo do post</h2>
+      <p class="lede">O corpo editorial da matéria (<code>.prose</code>): títulos, parágrafos, destaques, citação, imagem com legenda, galeria, “veja também”, caixa de informação, referências, tags e card do autor.</p>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Corpo da matéria</h3><span class="sg-tag">.prose</span></div>
+        <div class="sg-stage">
+          <div class="prose" style="max-width:680px;margin:0 auto">
+            <p>O <a href="#">câncer de pâncreas</a> é frequentemente chamado de <mark>“tumor silencioso”</mark>, e não por acaso: costuma dar sintomas só quando já avançou. Este parágrafo de abertura aparece um pouco maior que os demais.</p>
+            <p>Os parágrafos seguintes seguem o tamanho-padrão, com bom espaçamento entre linhas para leitura longa e confortável.</p>
+
+            <h2>Título de seção (H2)</h2>
+            <p>Texto com <strong>destaque em negrito</strong>, um <a href="#">link interno</a> e um trecho <mark>marcado em amarelo</mark> para chamar atenção. Use H2 para dividir os grandes blocos.</p>
+            <ul>
+              <li>Item de lista com marcador;</li>
+              <li>Segundo item, explicando um ponto;</li>
+              <li>Terceiro item da enumeração.</li>
+            </ul>
+
+            <figure class="pullquote">
+              <blockquote>“Quando o câncer de pâncreas dá sinais claros, na maioria das vezes a doença <em>já avançou</em>.”</blockquote>
+              <figcaption>Dr.ª Helena Prado, <em>oncologista</em></figcaption>
+            </figure>
+
+            <figure class="post-figure">
+              <span class="ph bar img" style="--ph-a:#8a9a7a;--ph-b:#4a5a3a"></span>
+              <figcaption>Exames de imagem ajudam a localizar o tumor. <span class="credit">Foto: Banco de imagens</span></figcaption>
+            </figure>
+
+            <h3>Subtítulo (H3) e lista numerada</h3>
+            <p>Passos recomendados após o diagnóstico:</p>
+            <ol class="steps">
+              <li>Procure um oncologista para confirmar o estágio.</li>
+              <li>Reúna os exames de imagem já realizados.</li>
+              <li>Converse sobre as opções de tratamento.</li>
+            </ol>
+
+            <figure class="gallery" aria-roledescription="carrossel" aria-label="Galeria">
+              <div class="slides">
+                <div class="slide on"><span class="ph" style="--ph-a:#8a9a7a;--ph-b:#3a4a2a"></span></div>
+                <div class="slide"><span class="ph" style="--ph-a:#c298aa;--ph-b:#82586a"></span></div>
+                <div class="slide"><span class="ph" style="--ph-a:#9a92b2;--ph-b:#5a5272"></span></div>
+                <button class="gnav gprev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+                <button class="gnav gnext" type="button" aria-label="Próxima"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+                <span class="gcount">1/3</span>
+              </div>
+              <figcaption class="cap">Ilustração 1 — anatomia e localização do pâncreas.</figcaption>
+              <div class="dots"><button class="on" type="button" aria-label="Imagem 1"></button><button type="button" aria-label="Imagem 2"></button><button type="button" aria-label="Imagem 3"></button></div>
+            </figure>
+
+            <aside class="seealso">
+              <h3>Veja também</h3>
+              <ul>
+                <li><b>Prevenção:</b> <a href="#">Como o cigarro aumenta o risco de câncer</a></li>
+                <li><a href="#">Icterícia: o que a pele amarelada indica</a></li>
+              </ul>
+            </aside>
+
+            <div class="infobox">
+              <h3>Quando procurar um médico</h3>
+              <p>Procure avaliação se apresentar, de forma persistente:</p>
+              <ul>
+                <li>Pele ou olhos amarelados sem dor;</li>
+                <li>Perda de peso sem explicação;</li>
+                <li>Dor no abdome que irradia para as costas.</li>
+              </ul>
+            </div>
+
+            <section class="refs" aria-label="Referências">
+              <h3>Referências</h3>
+              <ol>
+                <li>Instituto Nacional de Câncer (INCA). <em>Câncer de pâncreas</em>, 2025.</li>
+                <li>American Cancer Society. <em>Pancreatic Cancer</em>, 2024.</li>
+              </ol>
+            </section>
+
+            <div class="tagrow">
+              <span class="tlabel">Temas</span><a href="#">Câncer</a><a href="#">Oncologia</a><a href="#">Prevenção</a>
+            </div>
+
+            <div class="author-card">
+              <span class="ph ava" aria-hidden="true"></span>
+              <div>
+                <p class="name"><a href="#">Dr.ª Helena Prado</a></p>
+                <p class="role">Oncologista · Revisão médica</p>
+                <p>Integra o conselho editorial do Portal e revisa os conteúdos de Oncologia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="sg-note">CSS levantado de <code>single-post.html</code> (as páginas de matéria são self-contained). A galeria é interativa aqui.</p>
+      </div>
+    </section>
+
+    <!-- ============ SIDEBAR DO POST ============ -->
+    <section class="sg-sec" id="post-sidebar">
+      <h2>Sidebar do post</h2>
+      <p class="lede">A coluna lateral da matéria (<code>.aside-col</code>, sticky): anúncio, “Em alta”, “Mais lidas” numerada e o widget com abas Recentes/Mais lidas.</p>
+      <div class="sg-comp">
+        <div class="sg-h"><h3>Coluna lateral completa</h3><span class="sg-tag">.aside-col · .box · .tabbed</span></div>
+        <div class="sg-stage soft">
+          <aside class="aside-col" style="position:static;max-width:340px">
+            <div class="ad-mpu"><span class="adlabel">Publicidade</span><span>300 × 250</span></div>
+            <aside class="trend" aria-label="Em alta">
+              <h2>Em alta</h2>
+              <ol>
+                <li><a class="kicker" href="#">Exercícios</a><a class="title-link" href="#">Musculação é essencial para a saúde</a></li>
+                <li><a class="kicker" href="#">Alimentação</a><a class="title-link" href="#">Como se alimentar em caso de diarreia</a></li>
+                <li><a class="kicker" href="#">Saúde Íntima</a><a class="title-link" href="#">Por que tenho vontade de fazer xixi toda hora?</a></li>
+              </ol>
+            </aside>
+            <div class="box">
+              <h3>Mais lidas da semana</h3>
+              <ol>
+                <li><span class="n">1</span><a class="title-link" href="#">Por que tenho vontade de fazer xixi toda hora?</a></li>
+                <li><span class="n">2</span><a class="title-link" href="#">Climatério: sintomas menos conhecidos</a></li>
+                <li><span class="n">3</span><a class="title-link" href="#">Como se alimentar em caso de diarreia</a></li>
+              </ol>
+            </div>
+            <section class="tabbed" aria-label="Mais conteúdos">
+              <div class="tablist" role="tablist">
+                <button class="tab on" type="button" role="tab" aria-selected="true">Recentes</button>
+                <button class="tab" type="button" role="tab" aria-selected="false">Mais lidas</button>
+              </div>
+              <ol class="ranklist" role="tabpanel">
+                <li><span class="n">1</span><a class="title-link" href="#">Câncer de pâncreas: por que é descoberto tarde</a></li>
+                <li><span class="n">2</span><a class="title-link" href="#">Vacina da dengue: Ministério suspende o uso</a></li>
+                <li><span class="n">3</span><a class="title-link" href="#">Menopausa: como aliviar os sintomas</a></li>
+              </ol>
+              <ol class="ranklist" role="tabpanel" hidden>
+                <li><span class="n">1</span><a class="title-link" href="#">Por que tenho vontade de fazer xixi toda hora?</a></li>
+                <li><span class="n">2</span><a class="title-link" href="#">Climatério: sintomas menos conhecidos</a></li>
+                <li><span class="n">3</span><a class="title-link" href="#">Como se alimentar em caso de diarreia</a></li>
+              </ol>
+            </section>
+            <div class="unit" style="height:260px"><span class="adlabel">Publicidade</span><span>300 × 600</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  /* tema */
+  var tbtn=document.getElementById('sgTheme'),root=document.documentElement;
+  tbtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    tbtn.textContent=next==='dark'?'☀':'☾';
+  });
+  /* setas dos sliders */
+  document.querySelectorAll('.snav-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.target);
+      if(!el)return;
+      el.scrollBy({left:el.clientWidth*0.8*Number(b.dataset.slide),behavior:'smooth'});
+    });
+  });
+  /* galeria */
+  document.querySelectorAll('.gallery').forEach(function(g){
+    var slides=g.querySelectorAll('.slide'),dots=g.querySelectorAll('.dots button'),count=g.querySelector('.gcount'),cur=0;
+    function show(n){cur=(n+slides.length)%slides.length;slides.forEach(function(s,i){s.classList.toggle('on',i===cur);});dots.forEach(function(d,i){d.classList.toggle('on',i===cur);});if(count)count.textContent=(cur+1)+'/'+slides.length;}
+    var p=g.querySelector('.gprev'),nx=g.querySelector('.gnext');
+    if(p)p.addEventListener('click',function(){show(cur-1);});
+    if(nx)nx.addEventListener('click',function(){show(cur+1);});
+    dots.forEach(function(d,i){d.addEventListener('click',function(){show(i);});});
+  });
+  /* abas (widget Recentes/Mais lidas) */
+  document.querySelectorAll('.tabbed').forEach(function(t){
+    var tabs=t.querySelectorAll('.tab'),panels=t.querySelectorAll('.ranklist');
+    tabs.forEach(function(tab,i){tab.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-selected','false');});
+      tab.classList.add('on');tab.setAttribute('aria-selected','true');
+      panels.forEach(function(pn,j){pn.hidden=(j!==i);});
+    });});
+  });
+  /* scrollspy do índice */
+  var links=Array.prototype.slice.call(document.querySelectorAll('.sg-toc a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on');});if(map[e.target.id])map[e.target.id].classList.add('on');}
+    });
+  },{rootMargin:'-10% 0px -80% 0px'});
+  document.querySelectorAll('.sg-sec').forEach(function(s){obs.observe(s);});
+})();
+</script>
+</body>
+</html>
